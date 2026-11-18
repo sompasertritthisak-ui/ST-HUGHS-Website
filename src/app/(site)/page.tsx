@@ -50,7 +50,7 @@ const SPINE = [
  *  1. Hero              Who and where is this?            (the globe) + partner logos
  *  2. Your pathway      Start in Laos. Go beyond borders. (NCUK abroad | BBA in Laos, side by side, 3 stages each)
  *  3. Chapter 1 → Programmes at a glance   BBA + NCUK flagships, every other option, short courses
- *  4. Chapter 2 → Choose your route         six routes with partner logos (→ programme pages)
+ *  4. Chapter 2 → Choose your route         five routes with partner logos (→ programme pages)
  *  5. Scholarships      Go further, for less              (sourced figures → /scholarships)
  *  6. Chapter 3 → Life at SHV    Is it a real place?       (→ /student-life, /campus)
  *  7. Alumni voices     Did it work for people like me?

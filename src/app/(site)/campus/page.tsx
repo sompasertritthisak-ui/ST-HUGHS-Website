@@ -16,7 +16,7 @@ import { VerificationBadge } from "@/components/ui/verification-badge";
 
 export const metadata: Metadata = pageMetadata({
   title: "Campus",
-  description: "The St Hugh's College Vientiane campus in Nonsavanh Village: classrooms, lecture halls, ICT room, library and grounds — only confirmed facilities, shown with real photography.",
+  description: "The St Hugh's College Vientiane campus in Ban Nonsavanh: classrooms, lecture halls, ICT room, library and grounds — only confirmed facilities, shown with real photography.",
   path: "/campus",
 });
 

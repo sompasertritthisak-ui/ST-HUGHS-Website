@@ -57,6 +57,7 @@ export async function saveContactSettings(_prev: ActionState, formData: FormData
     addressLines: list(formData, "addressLines"),
     phones: list(formData, "phones"),
     emails: list(formData, "emails"),
+    studentPhone: str(formData, "studentPhone"),
     whatsapp: str(formData, "whatsapp"),
     officeHours: list(formData, "officeHours"),
     mapEmbedUrl: str(formData, "mapEmbedUrl"),

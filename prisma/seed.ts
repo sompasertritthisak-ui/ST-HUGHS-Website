@@ -13,7 +13,6 @@
  *  programmes, pathways, partners, fee estimates and contact details. Page numbers are PDF pages.
  *  [DECK 1b. BBA-EI Gen AI (SHV+NUOL) vENG.pdf]   Business Administration — Entrepreneurship & Innovation Gen AI, taught in Lao, 17 pp (odd pages are Lao mirrors)
  *  [DECK 2b. Inten Eng Recruit Deck vENG.pdf]     Intensive English Programme, 10 pp
- *  [DECK 3. BUV 2+2 vENG.pdf]                     Bachelor in International Hospitality Management 2+2 with British University Vietnam, 10 pp
  *  [DECK 4b. Assumption 1+3 Master vENG.pdf]       Bachelor's + Master's 1+3 with Assumption University (SIMBA), 10 pp
  *  [DECK 5. ESDES 1+3 vLao-ENG.pdf]                Bachelor in International Business 1+3 with ESDES Business School, Lyon, 15 pp
  *  [DECK 6. IFY (NCUK) vENG.pdf]                   NCUK International Foundation Year — Bachelor's degree Pathway (1+3), 11 pp
@@ -39,7 +38,6 @@ const FEE_DISCLAIMER = "Estimate for 2026–27; partner fees for illustration on
 const D = {
   bba: "[DECK 1b. BBA-EI Gen AI (SHV+NUOL) vENG.pdf",
   iep: "[DECK 2b. Inten Eng Recruit Deck vENG.pdf",
-  buv: "[DECK 3. BUV 2+2 vENG.pdf",
   au: "[DECK 4b. Assumption 1+3 Master vENG.pdf",
   esdes: "[DECK 5. ESDES 1+3 vLao-ENG.pdf",
   ify: "[DECK 6. IFY (NCUK) vENG.pdf",
@@ -81,15 +79,16 @@ async function main() {
   }
 
   // ── Site settings ──────────────────────────────────────────────────────────
-  // Contact details: ESDES deck p15 and BUV deck p9 (poster). The two NCUK-listed numbers are kept as secondary.
+  // Contact details: SHV Website Information document (Nov 2026) and ESDES deck p15.
   const contact = {
     institutionName: "St Hugh's College Vientiane",
     shortName: "SHV",
-    addressLines: ["Nonsavanh Village", "Xaysetha District", "Vientiane Capital", "Lao PDR"],
-    phones: ["+856 20 5881 4648", "+856 20 5245 1711", "+856 20 5996 5564"],
+    addressLines: ["Ban Nonsavanh", "Saysettha District", "Vientiane Capital", "Laos"],
+    phones: ["+856 20 5881 4648", "+856 20 5996 5564"],
+    studentPhone: "+856 20 5245 1711",
     emails: ["admissions@sthughs.edu.la"],
-    whatsapp: "",
-    officeHours: ["Monday – Friday, 8:30 – 17:00 (to be confirmed)"],
+    whatsapp: "+856 20 5881 4648",
+    officeHours: ["Monday – Friday, 8:00 – 17:00"],
     mapLat: 17.9757,
     mapLng: 102.6331,
     social: {
@@ -131,7 +130,7 @@ async function main() {
     ncukSince: "NCUK partnership announced on 28 February 2025; programmes running since September 2025.",
     sisterInstitution: "Panyathip British International School (PBIS), Vientiane, established 2001 — SHV is part of the Panyathip group.",
     partnersNote:
-      "SHV's official 2026–27 programme brochures confirm direct pathway partnerships with British University Vietnam (2+2 Bachelor in International Hospitality Management, Hanoi), Assumption University of Thailand (1+3 Bachelor's + Master's, SIMBA, Bangkok) and ESDES Business School (1+3 Bachelor in International Business, Lyon, part of UCLY), plus an academic collaboration with the National University of Laos (NUOL) for the Business Administration degree in Entrepreneurship & Innovation Gen AI taught on the SHV campus. As an NCUK Study Centre, SHV's International Foundation Year also progresses to NCUK University Partners in the UK, Australia, New Zealand, the USA, Canada, Malaysia and elsewhere.",
+      "SHV's official 2026–27 programme brochures confirm direct pathway partnerships with Assumption University of Thailand (1+3 Bachelor's + Master's, SIMBA, Bangkok) and ESDES Business School (1+3 Bachelor in International Business, Lyon, part of UCLY), plus an academic collaboration with the National University of Laos (NUOL) for the Business Administration degree in Entrepreneurship & Innovation Gen AI taught on the SHV campus. As an NCUK Study Centre, SHV's International Foundation Year also progresses to NCUK University Partners in the UK, Australia, New Zealand, the USA, Canada, Malaysia and elsewhere.",
     vision: "",
     mission: "",
     governanceNote: "",
@@ -146,7 +145,7 @@ async function main() {
   await prisma.navigationItem.deleteMany({});
   const header: [string, string, string?][] = [
     ["About", "/about", "Who we are, our authorisation and our people"],
-    ["Programmes", "/programmes", "NCUK International Foundation Year and International Year One, partner degrees in Vietnam, Thailand and France, the St Hugh's BBA taught in Lao, and Intensive English"],
+    ["Programmes", "/programmes", "NCUK International Foundation Year and International Year One, partner degrees in Thailand and France, the St Hugh's BBA taught in Lao, and Intensive English"],
     ["Pathways", "/pathways", "Routes from Vientiane to universities worldwide"],
     ["Universities", "/universities", "Partner and network universities"],
     ["Destinations", "/destinations", "Where SHV pathways can lead"],
@@ -241,19 +240,6 @@ async function main() {
     consentStatus: "NOT_REQUIRED",
     tags: ["logo", "partner", "ncuk"],
   });
-  const logoBuv = await upsertMedia({
-    kind: "LOGO",
-    url: "/brand/buv-logo.svg",
-    filename: "buv-logo.svg",
-    mimeType: "image/svg+xml",
-    width: 124,
-    height: 72,
-    alt: "British University Vietnam logo",
-    credit: "British University Vietnam (buv.edu.vn)",
-    usageStatus: "APPROVED",
-    consentStatus: "NOT_REQUIRED",
-    tags: ["logo", "partner", "british-university-vietnam"],
-  });
   const logoNuol = await upsertMedia({
     kind: "LOGO",
     url: "/brand/nuol-logo.png",
@@ -314,7 +300,6 @@ async function main() {
     { key: "entrance", url: "/media/campus/shv-campus-entrance.jpg", width: 1280, height: 610, alt: "The entrance of St Hugh's College Vientiane", credit: "St Hugh's College Vientiane", consentStatus: "NOT_REQUIRED", tags: ["homepage-life", "campus", "entrance"] },
     { key: "auSigning", url: "/media/partners/shv-assumption-partnership-signing.jpg", width: 2000, height: 1333, alt: "St Hugh's College Vientiane and Assumption University sign their partnership agreement", credit: "St Hugh's College Vientiane", consentStatus: "NOT_REQUIRED", tags: ["homepage-life", "partners", "assumption"] },
     { key: "auCampus", url: "/media/partners/assumption-university-campus.jpg", width: 960, height: 640, alt: "Students on the Assumption University campus, Bangkok", credit: "Assumption University (via SHV deck)", consentStatus: "NOT_REQUIRED", tags: ["partners", "assumption", "campus"] },
-    { key: "buvCampus", url: "/media/partners/british-university-vietnam-campus.jpg", width: 1280, height: 600, alt: "Students at the British University Vietnam campus, Hanoi", credit: "British University Vietnam (via SHV deck)", consentStatus: "NOT_REQUIRED", tags: ["partners", "buv", "campus"] },
     { key: "esdesCampus", url: "/media/partners/esdes-lyon-campus.jpg", width: 800, height: 533, alt: "ESDES Business School campus atrium, Lyon", credit: "ESDES Business School (via SHV deck)", consentStatus: "NOT_REQUIRED", tags: ["partners", "esdes", "campus"] },
     { key: "esdesUcly", url: "/media/partners/esdes-ucly-building.jpg", width: 800, height: 533, alt: "The UCLy library used by ESDES students in Lyon", credit: "ESDES Business School (via SHV deck)", consentStatus: "NOT_REQUIRED", tags: ["partners", "esdes"] },
   ] as const;
@@ -339,7 +324,6 @@ async function main() {
   const deckMedia = [
     { key: "ify", file: "shv-ncuk-international-foundation-year-1-plus-3-2026-27.pdf", alt: "NCUK International Foundation Year — Bachelor's degree Pathway (1+3) programme brochure, 2026–27" },
     { key: "iep", file: "shv-intensive-english-programme-2026-27.pdf", alt: "Intensive English Programme brochure, 2026–27" },
-    { key: "buv", file: "shv-buv-hospitality-management-2-plus-2-2026-27.pdf", alt: "Bachelor in International Hospitality Management 2+2 with British University Vietnam programme brochure, 2026–27" },
     { key: "au", file: "shv-assumption-university-bachelor-master-1-plus-3-2026-27.pdf", alt: "Bachelor's + Master's 1+3 with Assumption University (SIMBA) programme brochure, 2026–27" },
     { key: "esdes", file: "shv-esdes-international-business-1-plus-3-2026-27.pdf", alt: "Bachelor in International Business 1+3 with ESDES Business School programme brochure, 2026–27" },
     { key: "bba", file: "shv-bba-entrepreneurship-innovation-gen-ai-nuol-2026-27.pdf", alt: "Business Administration — Entrepreneurship & Innovation Gen AI, taught in Lao programme brochure, 2026–27" },
@@ -388,20 +372,6 @@ async function main() {
       ...PUB,
       verificationStatus: "VERIFIED",
       sourceNote: `[NCUK-NEWS] ${deck("au", "p4")}`,
-    },
-    {
-      slug: "british-university-vietnam",
-      logoMediaId: logoBuv.id,
-      name: "British University Vietnam",
-      type: "UNIVERSITY",
-      website: "https://www.buv.edu.vn",
-      description:
-        "Academic partner for the 2+2 Bachelor in International Hospitality Management: two years at SHV, two years at BUV in Hanoi. Described in SHV's programme brochure as a leading British-accredited university in Vietnam with British Quality Assurance accreditation.",
-      featured: true,
-      sortOrder: 2,
-      ...PUB,
-      verificationStatus: "VERIFIED",
-      sourceNote: deck("buv", "p1-3"),
     },
     {
       slug: "assumption-university",
@@ -499,25 +469,6 @@ async function main() {
       sourceNote: `${deck("esdes", "p1-5, p8-9")} ${deck("ify", "p2-3")}`,
     },
     {
-      slug: "vietnam",
-      country: "Vietnam",
-      isoCode: "VN",
-      region: "Southeast Asia",
-      lat: 21.0278,
-      lng: 105.8342,
-      pathwayTypes: "NCUK International Foundation Year, BUV 2+2 Bachelor in International Hospitality Management",
-      verificationStatus: "VERIFIED",
-      featured: true,
-      sortOrder: 6,
-      summary:
-        "Hanoi is home to British University Vietnam (BUV), described in SHV's programme brochure as a leading British-accredited university in Vietnam with British Quality Assurance accreditation. SHV's 2+2 route completes the Bachelor in International Hospitality Management at BUV. Vietnam also appears among the NCUK IFY progression destinations (BUV and RMIT Vietnam).",
-      durationNotes: "2 years in Vientiane + 2 years at BUV, Hanoi.",
-      progressionNotes: `Transfer after Year 2 at SHV into Year 3 at BUV. SHV's 2026–27 estimate shows BUV tuition of $9k and living expenses of $8k per year. ${FEE_DISCLAIMER}`,
-      officialLink: "https://www.buv.edu.vn",
-      heroMediaId: photo.buvCampus,
-      sourceNote: `${deck("buv", "p1-3, p8")} ${deck("ify", "p3")}`,
-    },
-    {
       slug: "thailand",
       country: "Thailand",
       isoCode: "TH",
@@ -598,25 +549,6 @@ async function main() {
       sourceNote: `[NCUK-IFY] [NCUK-IY1] ${deck("ify", "p2-3")}`,
     },
     {
-      slug: "british-university-vietnam",
-      logoMediaId: logoBuv.id,
-      name: "British University Vietnam",
-      city: "Hanoi",
-      destinationId: destBySlug["vietnam"],
-      website: "https://www.buv.edu.vn",
-      partnershipType: "DIRECT_PARTNER",
-      summary:
-        "British University Vietnam (BUV, \"Home of the Lionhearted\") is described in SHV's programme brochure as a leading British-accredited university in Vietnam with British Quality Assurance accreditation. SHV students on the 2+2 route complete Years 3 and 4 of the Bachelor in International Hospitality Management at BUV's Hanoi campus.",
-      programmesOffered: "Bachelor in International Hospitality Management (2+2 with SHV): Year 3 — project management, consumer behaviour, service business strategy, industry exposure; Year 4 — career development, capstone / applied project, management readiness, professional network.",
-      progressionInfo: `Progression after two years at SHV into Year 3 of the Bachelor in International Hospitality Management. BUV scholarships of 100%, 50% and 25% are advertised for the 2026 intake; award criteria are confirmed by BUV. SHV's 2026–27 estimate shows BUV tuition of $9k plus $8k living per year (exchange rate 1$ = VND 26,300). ${FEE_DISCLAIMER}`,
-      transferPoint: "After Year 2 at SHV → Year 3 at BUV, Hanoi",
-      featured: true,
-      sortOrder: 1,
-      ...PUB,
-      verificationStatus: "VERIFIED",
-      sourceNote: deck("buv", "p1-3, p7-10"),
-    },
-    {
       slug: "assumption-university",
       name: "Assumption University of Thailand",
       city: "Bangkok",
@@ -644,7 +576,7 @@ async function main() {
       logoMediaId: logoEsdes.id,
       partnershipType: "DIRECT_PARTNER",
       summary:
-        "ESDES Business School (Lyon–Annecy) is part of UCLY — Université Catholique de Lyon, founded in 1875 with 12,000 students. SHV's 1+3 route leads to the Bachelor in International Business, taught 100% in English. Year 2 at ESDES includes four months abroad at a partner campus (Greece, Argentina, Morocco, Vietnam, USA, Poland, Italy, United Kingdom, Hungary, Uruguay or Brazil), and students have access to paid internships and student housing at Maison Saint-Laurent.",
+        "ESDES Business School (Lyon–Annecy) is part of UCLY — Université Catholique de Lyon, founded in 1875 with 12,000 students. SHV's 1+3 route leads to the Bachelor in International Business, taught 100% in English. Year 2 at ESDES includes four months abroad at a partner campus (United Kingdom, Vietnam, Italy, USA, Hungary, Morocco or Brazil), and students have access to paid internships and student housing at Maison Saint-Laurent.",
       programmesOffered: "Bachelor in International Business (3 years, 100% English): Year 1 — build strong business foundations; Year 2 — expand your skills and experience the world (four months abroad); Year 3 — specialise and prepare for your career.",
       progressionInfo: `Students who complete the NCUK International Foundation Year at SHV progress to Year 1 of the three-year Bachelor in International Business in Lyon. Merit scholarships of up to 30% for the first year at ESDES may be awarded for outstanding academic achievement (for example an NCUK IFY average of 75% or above across all modules, or Lao Mor 7 GPA 8.5–10 with strong grades in relevant subjects); a 10% early-bird discount applies to the first year when payment is made five months before the intake. SHV's 2026–27 estimate shows ESDES tuition of $10.5k plus $12k living per year (exchange rate 1€ = $1.1386). ${FEE_DISCLAIMER}`,
       transferPoint: "After the NCUK IFY at SHV → Year 1 at ESDES, Lyon",
@@ -746,7 +678,7 @@ Assessment combines coursework and examinations set and quality-assured by NCUK.
 
 ## Progression destinations after successful IFY completion
 
-SHV's programme brochure maps progression anywhere in the world*: the **United Kingdom** (more than fifty NCUK partners, including QS World Top 100 universities), **Australia**, **New Zealand**, the **United States**, **Canada**, **France** (ESDES Business School), **Vietnam** (British University Vietnam, RMIT Vietnam), **Malaysia** (University of Nottingham Malaysia, University of Southampton Malaysia, Newcastle University Medicine Malaysia, Swinburne Sarawak, University of Reading Malaysia) and **Thailand** (Assumption University).
+SHV's programme brochure maps progression anywhere in the world*: the **United Kingdom** (more than fifty NCUK partners, including QS World Top 100 universities), **Australia**, **New Zealand**, the **United States**, **Canada**, **France** (ESDES Business School), **Vietnam** (RMIT Vietnam), **Malaysia** (University of Nottingham Malaysia, University of Southampton Malaysia, Newcastle University Medicine Malaysia, Swinburne Sarawak, University of Reading Malaysia) and **Thailand** (Assumption University).
 
 NCUK states that students can "progress to one of 100+ universities – including 11 in the QS World Top 100". Students apply to universities through NCUK's dedicated support, and progression depends on meeting the published entry grades of the chosen course.
 
@@ -769,16 +701,16 @@ _${FEE_DISCLAIMER}_`,
         "Mor 7 graduates aged 17+ who want a structured, internationally recognised route into a bachelor's degree abroad, starting in Vientiane.",
       durationLabel: "9 months in Vientiane (one academic year)",
       durationMonths: 9,
-      intakesJson: JSON.stringify(["September"]),
+      intakesJson: JSON.stringify(["September", "March"]),
       subjectRoutesJson: JSON.stringify(["Business", "Science & Engineering", "Humanities & Social Sciences"]),
       entryRequirements:
         "SHV's stated requirements: age 17+, Mor 7 (M.7) certificate and transcript. NCUK's typical network requirement is IGCSE / O Level / GCSE with four modules at grade 4 or above (usually including English and Maths), or equivalent. SHV confirms equivalencies for Lao and regional qualifications during consultation.",
       englishRequirement: "IELTS 5.5 or equivalent — SHV's stated entry standard for its IFY intake. (NCUK's network minimum for the IFY is IELTS 5.0 or equivalent.)",
       assessment: "Coursework and examinations set and quality-assured by NCUK.",
       qualification: "NCUK International Foundation Year certificate and transcript.",
-      progression: "First-year entry to NCUK University Partners in the UK, Australia, New Zealand, USA, Canada and Malaysia, or to SHV's direct partners ESDES Business School (France), British University Vietnam and Assumption University (Thailand), subject to course requirements.",
+      progression: "First-year entry to NCUK University Partners in the UK, Australia, New Zealand, USA, Canada and Malaysia, or to SHV's direct partners ESDES Business School (France) and Assumption University (Thailand), subject to course requirements.",
       whatNext: "Apply to NCUK University Partners with NCUK's university placement support, then begin Year 1 of a bachelor's degree — three years abroad after one year at home.",
-      applicationNotes: "September start. Book a free consultation to check your qualifications and English level against the entry requirements.",
+      applicationNotes: "September and March intakes. Book a free consultation to check your qualifications and English level against the entry requirements.",
       featured: true,
       sortOrder: 0,
       ...PUB,
@@ -831,7 +763,7 @@ Students who successfully complete the programme receive guaranteed entry to Yea
         "Students who have completed the NCUK International Foundation Year, A Levels, the International Baccalaureate or an equivalent qualification and want to start their degree at home before transferring into Year 2 abroad.",
       durationLabel: "One academic year",
       durationMonths: 9,
-      intakesJson: JSON.stringify(["September"]),
+      intakesJson: JSON.stringify(["September", "March"]),
       subjectRoutesJson: JSON.stringify(["Business Management"]),
       entryRequirements:
         "Per NCUK: 48 points with 2 × D grades from the NCUK International Foundation Year; or 2 × D grades at A Level; or 24+ points on the International Baccalaureate; or GPA 2.0 from a US high school diploma; or equivalent.",
@@ -859,96 +791,6 @@ Students who successfully complete the programme receive guaranteed entry to Yea
     ],
   );
 
-  const buvProgramme = await upsertProgramme(
-    "bachelor-international-hospitality-management",
-    {
-      code: "SHV-BUV-IHM-2+2",
-      heroMediaId: photo.buvCampus,
-      title: "Bachelor in International Hospitality Management (2+2, Hanoi)",
-      shortTitle: "International Hospitality Management (2+2)",
-      type: "BACHELOR_PATHWAY",
-      awardingBody: "British University Vietnam",
-      level: "Bachelor's degree",
-      summary:
-        "From Laos to an international hospitality leader: two years in Vientiane, then two years at British University Vietnam in Hanoi to complete a British-accredited Bachelor in International Hospitality Management.",
-      description: `## The 2+2 route leads to British University Vietnam
-
-Start in Laos and complete your Bachelor's degree at British University Vietnam (BUV). BUV is a leading British-accredited university in Vietnam with British Quality Assurance accreditation. The route is a balanced mix of English, operations, business and management.
-
-## Year by year
-
-- **Year 1 — St Hugh's College Vientiane:** English for Higher Education · academic skills · hospitality & tourism foundation · professional etiquette
-- **Year 2 — St Hugh's College Vientiane:** F&B and rooms operations · people and diversity · hospitality marketing · practical service standards
-- **Year 3 — BUV, Hanoi:** project management · consumer behaviour · service business strategy · industry exposure
-- **Year 4 — BUV, Hanoi:** career development · capstone / applied project · management readiness · professional network
-
-## A career ladder parents can understand
-
-From first professional role to management leadership:
-
-1. **Management Trainee** — learn the business
-2. **Supervisor** — lead a small team
-3. **Assistant Manager** — manage operations
-4. **Department Manager** — own a function
-5. **General Manager / Entrepreneur** — lead the business
-
-## Who can apply?
-
-- Age 17+
-- English: IELTS 4.5 or equivalent
-- Mor 7 (M.7) certificate + transcript
-- Students start in **September**
-
-## Fees
-
-Fees payable: tuition fee, application fee, registration fee, uniform, books & practical equipment. Amounts are confirmed by the admissions team.
-
-## Estimated cost of study 2026–27
-
-2 years at St Hugh's + 2 years at British University Vietnam:
-
-- **Year 1 — SHV, Vientiane:** $5.5k tuition
-- **Year 2 — SHV, Vientiane:** $9k* tuition
-- **Year 3 — BUV, Hanoi:** $9k* tuition + $8k living expenses = $17k
-- **Year 4 — BUV, Hanoi:** $9k* tuition + $8k living expenses = $17k
-- **Estimated 4-year total: $48.6k**
-
-With a **25% BUV scholarship**: $4.2k · $6.9k · $14.9k · $14.9k — **estimated 4-year total $40.9k**. BUV scholarships of 100%, 50% and 25% are advertised for the 2026 intake.
-
-_*Fees at BUV are for illustration only (exchange rate 1$ = VND 26,300). BUV reserves the right to make any increases of fees that are deemed necessary annually. ${FEE_DISCLAIMER}_`,
-      studyLocation: "St Hugh's College Vientiane (Years 1–2) · British University Vietnam, Hanoi (Years 3–4)",
-      whoFor: "Mor 7 graduates aged 17+ who want a British-accredited hospitality management degree, starting close to home and finishing in Hanoi.",
-      durationLabel: "4 years (2 in Vientiane + 2 in Hanoi)",
-      durationMonths: 48,
-      intakesJson: JSON.stringify(["September"]),
-      subjectRoutesJson: JSON.stringify(["International Hospitality Management"]),
-      entryRequirements: "Age 17+; Mor 7 (M.7) certificate and transcript.",
-      englishRequirement: "IELTS 4.5 or equivalent.",
-      qualification: "Bachelor in International Hospitality Management awarded by British University Vietnam (British-accredited; British Quality Assurance accreditation).",
-      progression: "After two years at SHV, students progress to Years 3 and 4 at British University Vietnam in Hanoi and graduate with the BUV degree.",
-      whatNext: "Career ladder: Management Trainee → Supervisor → Assistant Manager → Department Manager → General Manager / Entrepreneur.",
-      applicationNotes: `September start. Fees payable: tuition, application, registration, uniform, books & practical equipment (amounts confirmed by admissions). Estimated 4-year cost 2026–27: $48.6k, or $40.9k with a 25% BUV scholarship. ${FEE_DISCLAIMER}`,
-      featured: true,
-      sortOrder: 2,
-      ...PUB,
-      verificationStatus: "VERIFIED",
-      sourceNote: deck("buv", "p1-4, p7-10"),
-      ownerId: admin.id,
-      effectiveDate: new Date("2026-09-01"),
-      reviewDate: new Date("2027-06-01"),
-      seoTitle: "Bachelor in International Hospitality Management — 2+2 with British University Vietnam",
-      seoDescription: "Two years at St Hugh's College Vientiane, two years at British University Vietnam in Hanoi. IELTS 4.5, age 17+, September start.",
-      teachingLanguage: "English",
-      costRowsJson: JSON.stringify(["Year 1 | St Hugh's · Vientiane | $5.5k | Not included | $5.5k", "Year 2 | St Hugh's · Vientiane | $9k | Not included | $9k", "Year 3 | BUV · Hanoi | $9k | $8k | $17k", "Year 4 | BUV · Hanoi | $9k | $8k | $17k"]),
-      costNote: "Brochure estimate for four years: $48.6k, or $40.9k with a 25% BUV scholarship. BUV advertises 100%, 50% and 25% scholarships for the 2026 intake. BUV fees are for illustration only.",
-    },
-    [
-      { title: "Year 1 at SHV — foundations", kind: "CORE", order: 0, description: "English for Higher Education; academic skills; hospitality & tourism foundation; professional etiquette." },
-      { title: "Year 2 at SHV — operations", kind: "CORE", order: 1, description: "F&B and rooms operations; people and diversity; hospitality marketing; practical service standards." },
-      { title: "Year 3 at BUV — business", kind: "CORE", order: 2, description: "Project management; consumer behaviour; service business strategy; industry exposure." },
-      { title: "Year 4 at BUV — management", kind: "CORE", order: 3, description: "Career development; capstone / applied project; management readiness; professional network." },
-    ],
-  );
 
   const auProgramme = await upsertProgramme(
     "bachelor-master-pathway-assumption-university",
@@ -1007,12 +849,12 @@ _${FEE_DISCLAIMER}_`,
       whoFor: "Students who want a Bachelor's and a Master's in business and analytics in four years, with the first year taught close to family in Vientiane.",
       durationLabel: "4 years (1 in Vientiane + 3 in Bangkok) — 2 degrees",
       durationMonths: 48,
-      intakesJson: JSON.stringify([]),
+      intakesJson: JSON.stringify(["September", "March"]),
       subjectRoutesJson: JSON.stringify(["SIMBA — Smart Integration in Management & Business Analytics"]),
       qualification: "Bachelor's degree and Master's degree, both awarded by Assumption University of Thailand.",
       progression: "After Year 1 at SHV → Bachelor's major (Years 2–3) → Master's-level year (Year 4) at Assumption University, Bangkok.",
       whatNext: "Entrepreneur. Analyst. Manager. Marketer. Family business successor. ASEAN professional.",
-      applicationNotes: `Entry requirements and intake dates for this route are confirmed by the admissions team. Tuition of $27,000 for the Assumption University years must be paid within the three years. Estimated 4-year cost 2026–27: $54k. ${FEE_DISCLAIMER}`,
+      applicationNotes: `Intakes: September and March. Entry requirements for this route are confirmed by the admissions team. Tuition of $27,000 for the Assumption University years must be paid within the three years. Estimated 4-year cost 2026–27: $54k. ${FEE_DISCLAIMER}`,
       featured: true,
       sortOrder: 3,
       ...PUB,
@@ -1050,7 +892,7 @@ _${FEE_DISCLAIMER}_`,
 
 - **Year 1 (IFY) — St Hugh's College Vientiane:** build the skills to begin your international journey
 - **Year 2 (ESDES Year 1) — Lyon:** build strong business foundations
-- **Year 3 (ESDES Year 2) — Lyon:** expand your skills and experience the world — students can spend **four months abroad**, fully immersed at a partner campus: Greece (Athens, IST College), Argentina (Buenos Aires, Universidad del Salvador), Morocco (Casablanca, ESCA Business School), Vietnam (Ho Chi Minh City University of Technology), United States (New York, St. John's University), Poland (Kraków, Cracow University of Economics), Italy (Rome, LUMSA), United Kingdom (Glasgow, University of Strathclyde), Hungary (Pécs), Uruguay (Montevideo, Universidad Católica) or Brazil (Rio de Janeiro, PUCPR)
+- **Year 3 (ESDES Year 2) — Lyon:** expand your skills and experience the world — students can spend **four months abroad**, fully immersed at a partner campus: United Kingdom (London; Glasgow, University of Strathclyde), Vietnam (Ho Chi Minh City University of Technology), Italy (Rome, LUMSA), United States (New York, St. John's University), Hungary (Pécs), Morocco (Casablanca, ESCA Business School) or Brazil (Rio de Janeiro, PUCPR)
 - **Year 4 (ESDES Year 3) — Lyon:** specialise and prepare for your career
 
 The Bachelor in International Business is taught **100% in English**.
@@ -1197,7 +1039,7 @@ For a complete beginner, SHV recommends a realistic standard pathway of up to fi
       assessment: "Placement assessment; mid-course review; end-level assessment; progress feedback for student and parents. Students progress when academically ready.",
       qualification: "SHV Certificate of Completion for each level.",
       progression: "After Level 5 (lower B2, ~IELTS 5.5) students can prepare for IELTS Academic 5.5 and begin university pathway study — for example the NCUK International Foundation Year, for which SHV's stated English requirement is IELTS 5.5 or equivalent.",
-      whatNext: "Move into an SHV pathway programme: NCUK International Foundation Year, the 2+2 with British University Vietnam (IELTS 4.5), or another route.",
+      whatNext: "Move into an SHV pathway programme: NCUK International Foundation Year or another route.",
       applicationNotes: "$995 per 8-week level, all-inclusive. Book a placement assessment to find your starting level. Start dates for each level are confirmed by the admissions team.",
       featured: true,
       sortOrder: 5,
@@ -1291,28 +1133,31 @@ Deep focus (only two core subjects per block — concentration without overload)
 
 ## Intake
 
-SHV's brochure includes an **example** 2026–27 Year 1 academic calendar showing orientation and the start of semester 1 in early September 2026, five 6-week teaching blocks (each pairing two BEI modules with continuing English), English assessments, and a discovery internship from late May to mid-July 2027. Confirmed intake dates are published by the admissions team.
+SHV's brochure includes an **example** 2026–27 Year 1 academic calendar showing orientation and the start of semester 1 in early September 2026, five 6-week teaching blocks (each pairing two BEI modules with continuing English), English assessments, and a discovery internship from late May to mid-July 2027. The BBA starts in September, then every 6 weeks.
 
 ## Fees
 
-Fees are confirmed by the admissions team.`,
+Tuition is **$15,750 over 3.5 years** ($4,500 a year). You can pay in two halves: a deposit of half, and the other half later. BBA scholarships are currently closed.`,
       studyLocation: "St Hugh's College Vientiane — all three years on campus",
       whoFor: "Lao students who want a recognised business degree taught in Lao, close to home, with practical entrepreneurship, generative AI and English built in from zero.",
       durationLabel: "3 years on the SHV campus + 24-week internship (2 + 1 + internship)",
       durationMonths: 42,
-      intakesJson: JSON.stringify([]),
+      intakesJson: JSON.stringify(["September, then every 6 weeks"]),
+      entryRequirements: "Age 17 or over, with a Mor 7 (M.7) certificate.",
+      costRowsJson: JSON.stringify(["Year 1 | St Hugh's · Vientiane | $4,500 | Not included | $4,500", "Year 2 | St Hugh's · Vientiane | $4,500 | Not included | $4,500", "Year 3 | St Hugh's · Vientiane | $4,500 | Not included | $4,500", "Final 6 months (internship) | St Hugh's · Vientiane | $2,250 | Not included | $2,250"]),
+      costNote: "Total tuition: $15,750 over 3.5 years ($4,500 a year). BBA scholarships are currently closed. You can pay in two halves: a deposit of half, and the other half later.",
       subjectRoutesJson: JSON.stringify(["Entrepreneurship & Innovation", "Generative AI"]),
       englishRequirement: "No prior English required — entry at A0/A1. English runs through all three years: four modules to B1, then B2 in Year 3 (targets ~IELTS 3.5–4.0 → 4.0–4.5 → 5.0–5.5; indicative).",
       assessment: "Block teaching in 6-week blocks: weeks 1–4 intensive teaching, week 5 group projects / business lab / coaching, week 6 integration and evaluation (editing, exams, feedback). An assessed AI task in every business subject. Final 24-week internship with report defence.",
       qualification: "Year 1: St Hugh's Diploma. Year 2: St Hugh's Associate degree in Entrepreneurship & Innovation Gen AI. Year 3 + 24-week internship: bachelor's degree, awarded through St Hugh's academic collaboration with the National University of Laos.",
       progression: "Progression to a master's degree: a bachelor's degree plus English at B2 level, ready to apply in Laos and abroad (specific university and country requirements may vary).",
       whatNext: "Start your own business; lead a family business; careers in business development, digital marketing, data analytics, banking, logistics, e-commerce, NGOs and ASEAN companies; or progress to a Master's degree.",
-      applicationNotes: "Entry requirements and fees are confirmed by the admissions team. The 2026–27 Year 1 calendar in SHV's brochure is marked as an example (September start shown). Programme structure and modules are indicative and may change through academic review and quality assurance.",
+      applicationNotes: "Tuition is $15,750 over 3.5 years, payable in two halves: a deposit of half, and the other half later. BBA scholarships are currently closed. Intakes: September, then every 6 weeks. Programme structure and modules are indicative and may change through academic review and quality assurance.",
       featured: true,
       sortOrder: 6,
       ...PUB,
       verificationStatus: "VERIFIED",
-      sourceNote: `${deck("bba", "p1-2, p4, p6, p8, p10, p12, p14, p16")} — fees, entry requirements and confirmed intake are NOT stated in the deck (calendar p16 is marked EXAMPLE)`,
+      sourceNote: `${deck("bba", "p1-2, p4, p6, p8, p10, p12, p14, p16")} Fees, entry and intakes: SHV Website Information document, Nov 2026.`,
       ownerId: admin.id,
       effectiveDate: new Date("2026-09-01"),
       reviewDate: new Date("2027-06-01"),
@@ -1337,7 +1182,6 @@ Fees are confirmed by the admissions team.`,
   const ncukNet = uniBySlug["ncuk-university-partners"];
   const ncukPathNote = `[NCUK-IFY] [NCUK-IY1] ${deck("ify", "p2-3")}`;
   const vte = { lat: 17.9757, lng: 102.6331 };
-  const hanoi = { lat: 21.0278, lng: 105.8342 };
   const bangkok = { lat: 13.7563, lng: 100.5018 };
   const lyon = { lat: 45.764, lng: 4.8357 };
   type StepSeed = { label: string; location?: string; institution?: string; duration?: string; description?: string; lat?: number; lng?: number };
@@ -1501,36 +1345,6 @@ Fees are confirmed by the admissions team.`,
       ],
     },
     {
-      slug: "bachelor-2-plus-2-british-university-vietnam",
-      code: "BA-IHM-2+2-VN",
-      title: "2+2 → Bachelor in International Hospitality Management at British University Vietnam",
-      summary: "Two years at St Hugh's College Vientiane, then two years at British University Vietnam in Hanoi to complete a British-accredited Bachelor in International Hospitality Management — from Laos to an international hospitality leader.",
-      programmeId: buvProgramme.id,
-      subjectArea: "Hospitality & Tourism",
-      destinationId: destBySlug["vietnam"],
-      universityId: uniBySlug["british-university-vietnam"],
-      partnerName: "British University Vietnam",
-      qualification: "Bachelor in International Hospitality Management (British University Vietnam)",
-      field: "International hospitality management — F&B and rooms operations, hospitality marketing, service business strategy, management readiness",
-      structureLabel: "2+2",
-      totalDurationLabel: "4 years",
-      transferPoint: "After Year 2 at SHV → Year 3 at BUV, Hanoi",
-      progressionRequirements: "Successful completion of Years 1–2 at SHV. Entry standard: age 17+, IELTS 4.5 or equivalent, Mor 7 certificate + transcript.",
-      careerDirections: "Management Trainee (learn the business) → Supervisor (lead a small team) → Assistant Manager (manage operations) → Department Manager (own a function) → General Manager / Entrepreneur (lead the business)",
-      applicationNotes: `September start. Estimated 4-year cost 2026–27: $48.6k, or $40.9k with a 25% BUV scholarship (BUV advertises 100%, 50% and 25% scholarships for the 2026 intake). ${FEE_DISCLAIMER}`,
-      featured: true,
-      sortOrder: 5,
-      verificationStatus: "VERIFIED",
-      sourceNote: deck("buv", "p1-4, p7-10"),
-      steps: [
-        { label: "Year 1", location: "Vientiane, Lao PDR", institution: "St Hugh's College Vientiane", duration: "1 year", description: "English for Higher Education, academic skills, hospitality & tourism foundation, professional etiquette", ...vte },
-        { label: "Year 2", location: "Vientiane, Lao PDR", institution: "St Hugh's College Vientiane", duration: "1 year", description: "F&B and rooms operations, people and diversity, hospitality marketing, practical service standards", ...vte },
-        { label: "Year 3", location: "Hanoi, Vietnam", institution: "British University Vietnam", duration: "1 year", description: "Project management, consumer behaviour, service business strategy, industry exposure", ...hanoi },
-        { label: "Year 4", location: "Hanoi, Vietnam", institution: "British University Vietnam", duration: "1 year", description: "Career development, capstone / applied project, management readiness, professional network — Bachelor's degree awarded by BUV", ...hanoi },
-        { label: "Career", location: "Anywhere", description: "From Management Trainee to General Manager / Entrepreneur" },
-      ],
-    },
-    {
       slug: "bachelor-master-1-plus-3-assumption-university",
       code: "BA-MA-1+3-TH",
       title: "1+3 → Bachelor's and Master's at Assumption University, Bangkok",
@@ -1584,7 +1398,7 @@ Fees are confirmed by the admissions team.`,
       steps: [
         { label: "Year 1 (IFY)", location: "Vientiane, Lao PDR", institution: "St Hugh's College Vientiane", duration: "1 year", description: "NCUK International Foundation Year — build the skills to begin your international journey", ...vte },
         { label: "Year 2 (ESDES Year 1)", location: "Lyon, France", institution: "ESDES Business School", duration: "1 year", description: "Build strong business foundations", ...lyon },
-        { label: "Year 3 (ESDES Year 2)", location: "Lyon, France + 4 months abroad", institution: "ESDES Business School", duration: "1 year", description: "Expand your skills and experience the world — four months at a partner campus in Greece, Argentina, Morocco, Vietnam, the USA, Poland, Italy, the UK, Hungary, Uruguay or Brazil", ...lyon },
+        { label: "Year 3 (ESDES Year 2)", location: "Lyon, France + 4 months abroad", institution: "ESDES Business School", duration: "1 year", description: "Expand your skills and experience the world — four months at a partner campus in the UK, Vietnam, Italy, the USA, Hungary, Morocco or Brazil", ...lyon },
         { label: "Year 4 (ESDES Year 3)", location: "Lyon, France", institution: "ESDES Business School", duration: "1 year", description: "Specialise and prepare for your career — Bachelor in International Business awarded", ...lyon },
         { label: "Career", location: "Europe, Asia and beyond", description: "International business, with paid internship experience from France" },
       ],
@@ -1606,7 +1420,7 @@ Fees are confirmed by the admissions team.`,
       transferPoint: "No transfer — all three years, including the bachelor's top-up, are on the St Hugh's campus",
       progressionRequirements: "Progression through the Diploma (Year 1) and Associate degree (Year 2) to the bachelor's top-up year and the 24-week internship with report defence. Structure and modules are indicative and may change through academic review and quality assurance.",
       careerDirections: "Founder / co-founder of an SME; next-generation leader of a family business; business development, digital marketing, data analytics, banking, logistics, e-commerce, NGOs, ASEAN companies; progression to a Master's degree",
-      applicationNotes: "Entry requirements, fees and intake dates are confirmed by the admissions team.",
+      applicationNotes: "Tuition is $15,750 over 3.5 years, payable in two halves: a deposit of half, and the other half later. BBA scholarships are currently closed. Intakes: September, then every 6 weeks.",
       featured: true,
       sortOrder: 8,
       verificationStatus: "VERIFIED",
@@ -1695,7 +1509,6 @@ Fees are confirmed by the admissions team.`,
   const documents = [
     { slug: "ncuk-international-foundation-year-pathway-1-plus-3-2026-27", key: "ify", title: "NCUK International Foundation Year — Bachelor's degree Pathway (1+3)", description: "Official SHV programme brochure: the 1+3 pathway, what you study in 9 months in Vientiane, who can apply, progression destinations and the 2026–27 cost comparison." },
     { slug: "intensive-english-programme-2026-27", key: "iep", title: "Intensive English Programme — English starts here", description: "Official SHV programme brochure: five 8-week levels from A0 to lower B2, daily lesson structure, Cambridge-supported learning, assessment and the $995 all-inclusive level fee." },
-    { slug: "buv-international-hospitality-management-2-plus-2-2026-27", key: "buv", title: "Bachelor in International Hospitality Management — 2+2 with British University Vietnam", description: "Official SHV programme brochure: year-by-year content, the hospitality career ladder, who can apply, September start and the 2026–27 estimated cost of study (with and without a 25% BUV scholarship)." },
     { slug: "assumption-university-bachelor-master-1-plus-3-2026-27", key: "au", title: "Bachelor's + Master's Pathway (1+3) — SIMBA", description: "Official SHV programme brochure: two degrees in four years, SIMBA (Smart Integration in Management & Business Analytics), the four-year plan and the 2026–27 estimated cost of study." },
     { slug: "esdes-bachelor-international-business-1-plus-3-2026-27", key: "esdes", title: "Bachelor in International Business — 1+3 with ESDES Business School, Lyon", description: "Official SHV programme brochure (Lao/English): the 1+3 pathway, four months abroad, paid internships and benefits of studying in France, scholarships and the 2026–27 estimated cost of study." },
     { slug: "bba-entrepreneurship-innovation-gen-ai-nuol-2026-27", key: "bba", title: "Business Administration — Entrepreneurship & Innovation Gen AI, taught in Lao", description: "Official SHV programme brochure (Lao/English): the 2 + 1 + internship structure, English from beginner to B2, block teaching, graduate destinations and an example Year 1 calendar." },
@@ -1717,7 +1530,7 @@ Fees are confirmed by the admissions team.`,
 
   // ── Facilities ─────────────────────────────────────────────────────────────
   const facilities = [
-    { slug: "campus-entrance", name: "Campus entrance", category: "ARRIVAL", description: "The arrival point to the SHV campus in Nonsavanh Village.", verificationStatus: "PENDING", sortOrder: 0 },
+    { slug: "campus-entrance", name: "Campus entrance", category: "ARRIVAL", description: "The arrival point to the SHV campus in Ban Nonsavanh.", verificationStatus: "PENDING", sortOrder: 0 },
     { slug: "reception", name: "Reception", category: "ARRIVAL", description: "Where students, families and visitors are welcomed.", verificationStatus: "PENDING", sortOrder: 1 },
     { slug: "welcome-hall", name: "Welcome hall", category: "SOCIAL", description: "An open central space for the college community.", verificationStatus: "PENDING", sortOrder: 2 },
     { slug: "classrooms", name: "Classrooms", category: "LEARNING", description: "Nine classrooms for seminar-style teaching.", verificationStatus: "VERIFIED", sortOrder: 3 },
@@ -1762,23 +1575,22 @@ Fees are confirmed by the admissions team.`,
   const faqs: [string, string, string, string?][] = [
     ["PROGRAMMES", "What is the NCUK International Foundation Year?", "A pre-university programme delivered at St Hugh's College Vientiane, an NCUK Study Centre, and quality-assured by NCUK. It is SHV's Bachelor's degree Pathway (1+3): Mor 7 graduates study at least five modules (for example Business, Economics, English for Academic Purposes, Global Studies, Integrated Maths and a skills-based module) for nine months in Vientiane, then progress to three years of a bachelor's degree abroad.", "ncuk-international-foundation-year"],
     ["PROGRAMMES", "What is the NCUK International Year One?", "A credit-bearing programme equivalent to the first year of a university degree. SHV offers the Business Management route. Students who complete it can progress directly into Year 2 at NCUK University Partners.", "ncuk-international-year-one-business-management"],
-    ["PROGRAMMES", "What is the 2+2 route with British University Vietnam?", "The Bachelor in International Hospitality Management: two years at SHV in Vientiane (English for Higher Education, academic skills, hospitality foundations, F&B and rooms operations, hospitality marketing) followed by two years at British University Vietnam in Hanoi (project management, service business strategy, career development, capstone). BUV is British-accredited with British Quality Assurance accreditation. Entry: age 17+, IELTS 4.5 or equivalent, Mor 7 certificate and transcript; September start.", "bachelor-international-hospitality-management"],
     ["PROGRAMMES", "Can I really get a Master's degree in 4 years?", "Yes — through the 1+3 pathway with Assumption University, Bangkok. Year 1 is taught at St Hugh's College Vientiane; Years 2–3 are the Bachelor's major and Year 4 is the Master's-level year at Assumption University, which awards both degrees. The programme is SIMBA — Smart Integration in Management & Business Analytics. SHV's brochure compares this with 6+ years on the traditional route.", "bachelor-master-pathway-assumption-university"],
     ["PROGRAMMES", "What are the Intensive English levels?", "Five 8-week levels of 120 hours each (3 hours a day, 5 days a week): Level 1 English Foundations (A0 → A1, ~IELTS 3.0), Level 2 Everyday English (A1 → A2, ~IELTS 3.5–4.0), Level 3 Independent English I (A2 → lower B1, ~IELTS 4.0–4.5), Level 4 Independent English II (lower B1 → B1+, ~IELTS 4.5) and Level 5 Academic English & IELTS (B1+ → lower B2, ~IELTS 5.5). Complete beginners normally need up to 40 weeks to reach IELTS 5.5 readiness.", "intensive-english-programme"],
     ["PROGRAMMES", "How do I know which Intensive English level to start at?", "Entry is based on a placement assessment, so you start at the correct level — students with some English may start above Level 1. Progress is monitored with a mid-course review, an end-level assessment and progress feedback for students and parents. Students move forward when they are academically ready.", "intensive-english-programme"],
-    ["ENGLISH", "Do I need IELTS to start?", "Not for every programme. The Intensive English Programme starts from complete beginner (A0) and takes students to lower B2, ready to prepare for IELTS Academic 5.5 and begin university pathway study. The BBA in Entrepreneurship & Innovation Gen AI is taught in Lao and builds English from zero to B2 over three years. For the NCUK International Foundation Year SHV asks for IELTS 5.5 or equivalent, and for the 2+2 with British University Vietnam IELTS 4.5 or equivalent."],
-    ["ENGLISH", "What English level do I need?", "NCUK International Foundation Year at SHV: IELTS 5.5 or equivalent (NCUK's network minimum is 5.0). NCUK International Year One: IELTS 5.5 or equivalent. 2+2 with British University Vietnam: IELTS 4.5 or equivalent. Intensive English and the St Hugh's BBA: no prior English required. NCUK programmes include English for Academic Purposes, which NCUK University Partners accept in place of IELTS for progression."],
-    ["PROGRESSION", "Is university progression guaranteed?", "NCUK states that students can \"progress to one of 100+ universities – including 11 in the QS World Top 100\", and that International Year One students receive guaranteed entry to Year 2 at NCUK University Partners. Entry depends on meeting the grades and English requirements published for the specific course, and on NCUK's conditions. For the direct partner routes (BUV, Assumption University, ESDES), progression depends on successful completion of the SHV years. Our advisors will explain exactly what applies to your chosen route."],
-    ["PROGRESSION", "Where can I go after the Foundation Year?", "SHV's IFY brochure maps progression destinations in the United Kingdom, Australia, New Zealand, the United States, Canada, France (ESDES Business School), Vietnam (British University Vietnam, RMIT Vietnam), Malaysia (University of Nottingham Malaysia, Southampton Malaysia, Newcastle Medicine Malaysia, Swinburne Sarawak, Reading Malaysia) and Thailand (Assumption University).", "ncuk-international-foundation-year"],
+    ["ENGLISH", "Do I need IELTS to start?", "Not for every programme. The Intensive English Programme starts from complete beginner (A0) and takes students to lower B2, ready to prepare for IELTS Academic 5.5 and begin university pathway study. The BBA in Entrepreneurship & Innovation Gen AI is taught in Lao and builds English from zero to B2 over three years. For the NCUK International Foundation Year SHV asks for IELTS 5.5 or equivalent."],
+    ["ENGLISH", "What English level do I need?", "NCUK International Foundation Year at SHV: IELTS 5.5 or equivalent (NCUK's network minimum is 5.0). NCUK International Year One: IELTS 5.5 or equivalent. Intensive English and the St Hugh's BBA: no prior English required. NCUK programmes include English for Academic Purposes, which NCUK University Partners accept in place of IELTS for progression."],
+    ["PROGRESSION", "Is university progression guaranteed?", "NCUK states that students can \"progress to one of 100+ universities – including 11 in the QS World Top 100\", and that International Year One students receive guaranteed entry to Year 2 at NCUK University Partners. Entry depends on meeting the grades and English requirements published for the specific course, and on NCUK's conditions. For the direct partner routes (Assumption University, ESDES), progression depends on successful completion of the SHV years. Our advisors will explain exactly what applies to your chosen route."],
+    ["PROGRESSION", "Where can I go after the Foundation Year?", "SHV's IFY brochure maps progression destinations in the United Kingdom, Australia, New Zealand, the United States, Canada, France (ESDES Business School), Vietnam (RMIT Vietnam), Malaysia (University of Nottingham Malaysia, Southampton Malaysia, Newcastle Medicine Malaysia, Swinburne Sarawak, Reading Malaysia) and Thailand (Assumption University).", "ncuk-international-foundation-year"],
     ["PATHWAYS", "Can I complete a whole bachelor's degree in Laos?", "Yes. The Business Administration degree in Entrepreneurship & Innovation Gen AI is taught in Lao on the SHV campus over three years plus a 24-week internship — a St Hugh's Diploma (Year 1), a St Hugh's Associate degree (Year 2) and a bachelor's top-up year — with the bachelor's degree awarded through our academic collaboration with the National University of Laos. Our other bachelor routes are completed with partner universities abroad through 1+3 or 2+2 structures.", "bba-entrepreneurship-innovation-gen-ai"],
     ["ADMISSIONS", "How do I apply?", "Start with a free consultation. An advisor will check your qualifications and English level against the entry requirements, help you choose a route, and guide you through the application step by step."],
     ["ADMISSIONS", "Is the consultation free?", "Yes. There is no consultation fee. You receive programme guidance, an entry-requirement checklist and a clear next-step plan."],
     ["INTERNATIONAL", "Can students from outside Laos study at SHV?", "SHV welcomes enquiries from international students. Visa and residence requirements are set by the Lao authorities, so we link to official sources and help you understand the process rather than offering immigration advice."],
-    ["FEES", "How much does it cost?", "Where SHV's 2026–27 programme brochure gives an estimate, the programme page shows it under \"Estimated cost of study 2026–27\". For example: the Intensive English Programme is $995 per 8-week level all-inclusive; the 2+2 with British University Vietnam is estimated at $48.6k over four years ($40.9k with a 25% BUV scholarship); the 1+3 with Assumption University at $54k; and the 1+3 with ESDES at $83k. These are estimates — partner fees are for illustration only and may change — and the exact tuition, application, registration and uniform fees are confirmed by the admissions team for each intake. The programme brochures can be downloaded from the Resources page."],
+    ["FEES", "How much does it cost?", "Where SHV's 2026–27 programme brochure gives an estimate, the programme page shows it under \"Estimated cost of study 2026–27\". For example: the Intensive English Programme is $995 per 8-week level all-inclusive; the St Hugh's BBA is $15,750 in tuition over 3.5 years; the 1+3 with Assumption University at $54k; and the 1+3 with ESDES at $83k. These are estimates — partner fees are for illustration only and may change — and the exact tuition, application, registration and uniform fees are confirmed by the admissions team for each intake. The programme brochures can be downloaded from the Resources page."],
     ["FEES", "What is included in the Intensive English fee?", "$995 per 8-week level covers 120 classroom hours, the Cambridge English Student's Book with Digital Pack, individual Cambridge One digital access, assessments and progress feedback, guided ICT-room self-study and an SHV Certificate of Completion.", "intensive-english-programme"],
-    ["FEES", "Are scholarships available?", "British University Vietnam advertises scholarships of 100%, 50% and 25% for the 2026 intake of the 2+2 route. ESDES Business School may award merit scholarships of up to 30% for the first year in Lyon (for example an NCUK IFY average of 75% or above, or Lao Mor 7 GPA 8.5–10) and offers a 10% early-bird discount on the first year when payment is made five months before intake. Award criteria are set by the partner universities."],
-    ["CAMPUS", "Where is the campus?", "Nonsavanh Village, Xaysetha District, Vientiane Capital, Lao PDR. The campus has nine classrooms, two lecture halls, a library and an ICT room. Call +856 20 5881 4648 or email admissions@sthughs.edu.la."],
-    ["APPLICATIONS", "When are the intakes?", "The NCUK International Foundation Year, the International Year One and the 2+2 with British University Vietnam start in September. Intake dates for the other programmes, and start dates for each Intensive English level, are confirmed by the admissions team and shown on the programme page."],
+    ["FEES", "Are scholarships available?", "ESDES Business School may award merit scholarships of up to 30% for the first year in Lyon (for example an NCUK IFY average of 75% or above, or Lao Mor 7 GPA 8.5–10) and offers a 10% early-bird discount on the first year when payment is made five months before intake. Award criteria are set by the partner universities. Scholarships for the St Hugh's BBA are currently closed; BBA tuition can be paid in two halves, a deposit of half and the other half later."],
+    ["CAMPUS", "Where is the campus?", "Ban Nonsavanh, Saysettha District, Vientiane Capital, Laos. The campus has nine classrooms, two lecture halls, a library and an ICT room. Call +856 20 5881 4648 or email admissions@sthughs.edu.la."],
+    ["APPLICATIONS", "When are the intakes?", "The NCUK International Foundation Year, the International Year One and the 1+3 with Assumption University start in September and March. The St Hugh's BBA starts in September, then every 6 weeks. Intake dates for the other programmes, and start dates for each Intensive English level, are confirmed by the admissions team and shown on the programme page."],
   ];
   i = 0;
   for (const [category, question, answer, programmeSlug] of faqs) {
@@ -1855,7 +1667,7 @@ St Hugh's College Vientiane (SHV) is a young institution with a clear purpose: t
 
 SHV received full authorisation from the Lao Ministry of Education and Sports in late 2023 to provide programmes up to Level 5. In February 2025 NCUK announced SHV as an NCUK Study Centre, and since September 2025 the college has offered the NCUK International Foundation Year and the International Year One in Business Management.
 
-For 2026–27, SHV adds direct pathway partnerships with British University Vietnam (2+2 Bachelor in International Hospitality Management), Assumption University of Thailand (1+3 Bachelor's + Master's, SIMBA) and ESDES Business School in Lyon (1+3 Bachelor in International Business), an academic collaboration with the National University of Laos for a bachelor's degree in Entrepreneurship & Innovation Gen AI taught on the SHV campus, and an Intensive English Programme with Cambridge English materials.
+For 2026–27, SHV adds direct pathway partnerships with Assumption University of Thailand (1+3 Bachelor's + Master's, SIMBA) and ESDES Business School in Lyon (1+3 Bachelor in International Business), an academic collaboration with the National University of Laos for a bachelor's degree in Entrepreneurship & Innovation Gen AI taught on the SHV campus, and an Intensive English Programme with Cambridge English materials.
 
 The founder of SHV is the principal owner of Panyathip British International School (PBIS), established in Vientiane in 2001 and a member of FOBISIA and COBIS; SHV is part of the Panyathip group. That relationship gives SHV two decades of experience in British-curriculum education in Laos to draw on.
 
@@ -1878,14 +1690,14 @@ Start close to home. A foundation or first year in Vientiane means lower relocat
 ## Why SHV
 
 - **International programmes** — NCUK International Foundation Year and International Year One, quality-assured by NCUK.
-- **Direct partner routes** — 2+2 with British University Vietnam, 1+3 Bachelor's + Master's with Assumption University, 1+3 with ESDES Business School in Lyon, and a St Hugh's bachelor's degree programme taught in Lao on our campus.
+- **Direct partner routes** — 1+3 Bachelor's + Master's with Assumption University, 1+3 with ESDES Business School in Lyon, and a St Hugh's bachelor's degree programme taught in Lao on our campus.
 - **Authorised** — full authorisation from the Lao Ministry of Education and Sports (late 2023) for programmes up to Level 5.
 - **Support** — small classes, personal academic mentoring, and English built into every route — from the Intensive English Programme (A0 to lower B2) to English for Academic Purposes.
 - **Employability focus** — internships, venture residencies, career ladders and capstone projects built into the programmes.
 
 ## Why global
 
-NCUK qualifications are recognised by NCUK University Partners in the UK, Australia, New Zealand, the USA, Canada and Malaysia. SHV's direct partnerships extend the map to Hanoi, Bangkok and Lyon — and the St Hugh's BBA lets students complete a recognised degree without leaving Vientiane.` } },
+NCUK qualifications are recognised by NCUK University Partners in the UK, Australia, New Zealand, the USA, Canada and Malaysia. SHV's direct partnerships extend the map to Bangkok and Lyon — and the St Hugh's BBA lets students complete a recognised degree without leaving Vientiane.` } },
         { type: "PROGRAMME_GRID", data: { title: "Programmes", featuredOnly: true } },
         { type: "CTA", data: { title: "See where your route could lead", primaryLabel: "Explore your pathway", primaryHref: "/pathway-explorer", secondaryLabel: "Talk to an advisor", secondaryHref: "/consultation" } },
       ],
@@ -1937,7 +1749,7 @@ NCUK qualifications are recognised by NCUK University Partners in the UK, Austra
           { year: "2023", label: "St Hugh's College Vientiane is established and authorised", detail: "Full authorisation from the Lao Ministry of Education and Sports, late 2023, to provide programmes up to Level 5.", sourceNote: "[NCUK-SHV]" },
           { year: "2025", label: "NCUK announces SHV as an NCUK Study Centre", detail: "28 February 2025. The International Foundation Year and International Year One in Business Management are offered from September 2025.", sourceNote: "[NCUK-NEWS]" },
           { year: "2025", label: "First NCUK cohort begins in Vientiane", detail: "September 2025 intake for the International Foundation Year and International Year One.", sourceNote: "[NCUK-NEWS]" },
-          { year: "2026", label: "Partner routes published for the 2026–27 intake", detail: "2+2 with British University Vietnam, 1+3 with Assumption University and 1+3 with ESDES Business School, Lyon.", sourceNote: "[DECK 3, 4b, 5]" },
+          { year: "2026", label: "Partner routes published for the 2026–27 intake", detail: "1+3 with Assumption University and 1+3 with ESDES Business School, Lyon.", sourceNote: "[DECK 3, 4b, 5]" },
         ],
       }),
     },

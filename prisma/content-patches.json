@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-24-partner-logos",
+  "version": "2026-11-18-school-information",
   "replace": [
     {
       "old": "Bachelor in International Hospitality Management (2+2 with British University Vietnam)",
@@ -360,6 +360,110 @@
     {
       "old": "NCUK states that International Foundation Year students have \"Guaranteed* entry to one of 80+ NCUK University Partners worldwide\", and that International Year One students receive guaranteed entry to Year 2 at NCUK University Partners. The asterisk matters: entry depends",
       "new": "NCUK states that students can \"progress to one of 100+ universities – including 11 in the QS World Top 100\", and that International Year One students receive guaranteed entry to Year 2 at NCUK University Partners. Entry depends"
+    },
+    {
+      "old": "direct pathway partnerships with British University Vietnam (2+2 Bachelor in International Hospitality Management, Hanoi), Assumption University",
+      "new": "direct pathway partnerships with Assumption University"
+    },
+    {
+      "old": "direct pathway partnerships with British University Vietnam (2+2 Bachelor in International Hospitality Management), Assumption University",
+      "new": "direct pathway partnerships with Assumption University"
+    },
+    {
+      "old": "— 2+2 with British University Vietnam, 1+3 Bachelor's",
+      "new": "— 1+3 Bachelor's"
+    },
+    {
+      "old": "2+2 with British University Vietnam, 1+3 with Assumption University and 1+3 with ESDES",
+      "new": "1+3 with Assumption University and 1+3 with ESDES"
+    },
+    {
+      "old": ", and for the 2+2 with British University Vietnam IELTS 4.5 or equivalent.",
+      "new": "."
+    },
+    {
+      "old": " 2+2 with British University Vietnam: IELTS 4.5 or equivalent.",
+      "new": ""
+    },
+    {
+      "old": "(BUV, Assumption University, ESDES)",
+      "new": "(Assumption University, ESDES)"
+    },
+    {
+      "old": "(British University Vietnam, RMIT Vietnam)",
+      "new": "(RMIT Vietnam)"
+    },
+    {
+      "old": "the 2+2 with British University Vietnam is estimated at $48.6k over four years ($40.9k with a 25% BUV scholarship);",
+      "new": "the St Hugh's BBA is $15,750 in tuition over 3.5 years;"
+    },
+    {
+      "old": "British University Vietnam advertises scholarships of 100%, 50% and 25% for the 2026 intake of the 2+2 route. ESDES Business School may award",
+      "new": "ESDES Business School may award"
+    },
+    {
+      "old": "when payment is made five months before intake. Award criteria are set by the partner universities.",
+      "new": "when payment is made five months before intake. Award criteria are set by the partner universities. Scholarships for the St Hugh's BBA are currently closed; BBA tuition can be paid in two halves, a deposit of half and the other half later."
+    },
+    {
+      "old": "The NCUK International Foundation Year, the International Year One and the 2+2 with British University Vietnam start in September. Intake dates for the other programmes,",
+      "new": "The NCUK International Foundation Year, the International Year One and the 1+3 with Assumption University start in September and March. The St Hugh's BBA starts in September, then every 6 weeks. Intake dates for the other programmes,"
+    },
+    {
+      "old": "partner degrees in Vietnam, Thailand and France",
+      "new": "partner degrees in Thailand and France"
+    },
+    {
+      "old": "ESDES Business School (France), British University Vietnam and Assumption University (Thailand)",
+      "new": "ESDES Business School (France) and Assumption University (Thailand)"
+    },
+    {
+      "old": "NCUK International Foundation Year, the 2+2 with British University Vietnam (IELTS 4.5), or another route.",
+      "new": "NCUK International Foundation Year or another route."
+    },
+    {
+      "old": "September start. Book a free consultation to check your qualifications and English level",
+      "new": "September and March intakes. Book a free consultation to check your qualifications and English level"
+    },
+    {
+      "old": "Entry requirements and intake dates for this route are confirmed by the admissions team.",
+      "new": "Intakes: September and March. Entry requirements for this route are confirmed by the admissions team."
+    },
+    {
+      "old": "Greece (Athens, IST College), Argentina (Buenos Aires, Universidad del Salvador), Morocco (Casablanca, ESCA Business School), Vietnam (Ho Chi Minh City University of Technology), United States (New York, St. John's University), Poland (Kraków, Cracow University of Economics), Italy (Rome, LUMSA), United Kingdom (Glasgow, University of Strathclyde), Hungary (Pécs), Uruguay (Montevideo, Universidad Católica) or Brazil (Rio de Janeiro, PUCPR)",
+      "new": "United Kingdom (London; Glasgow, University of Strathclyde), Vietnam (Ho Chi Minh City University of Technology), Italy (Rome, LUMSA), United States (New York, St. John's University), Hungary (Pécs), Morocco (Casablanca, ESCA Business School) or Brazil (Rio de Janeiro, PUCPR)"
+    },
+    {
+      "old": "(Greece, Argentina, Morocco, Vietnam, USA, Poland, Italy, United Kingdom, Hungary, Uruguay or Brazil)",
+      "new": "(United Kingdom, Vietnam, Italy, USA, Hungary, Morocco or Brazil)"
+    },
+    {
+      "old": "Greece, Argentina, Morocco, Vietnam, the USA, Poland, Italy, the UK, Hungary, Uruguay or Brazil",
+      "new": "the UK, Vietnam, Italy, the USA, Hungary, Morocco or Brazil"
+    },
+    {
+      "old": "Nonsavanh Village, Xaysetha District, Vientiane Capital, Lao PDR.",
+      "new": "Ban Nonsavanh, Saysettha District, Vientiane Capital, Laos."
+    },
+    {
+      "old": "Nonsavanh Village",
+      "new": "Ban Nonsavanh"
+    },
+    {
+      "old": "Xaysetha",
+      "new": "Saysettha"
+    },
+    {
+      "old": "## Fees\n\nFees are confirmed by the admissions team.",
+      "new": "## Fees\n\nTuition is **$15,750 over 3.5 years** ($4,500 a year). You can pay in two halves: a deposit of half, and the other half later. BBA scholarships are currently closed."
+    },
+    {
+      "old": "Confirmed intake dates are published by the admissions team.",
+      "new": "The BBA starts in September, then every 6 weeks."
+    },
+    {
+      "old": "extend the map to Hanoi, Bangkok and Lyon",
+      "new": "extend the map to Bangkok and Lyon"
     }
   ],
   "set": [
@@ -605,6 +709,87 @@
       "field": "teachingLanguage",
       "old": null,
       "new": "Lao, with English from A1 to B2"
+    },
+    {
+      "model": "programme",
+      "field": "costRowsJson",
+      "where": {
+        "slug": "bba-entrepreneurship-innovation-gen-ai"
+      },
+      "old": "[]",
+      "new": "[\"Year 1 | St Hugh's · Vientiane | $4,500 | Not included | $4,500\",\"Year 2 | St Hugh's · Vientiane | $4,500 | Not included | $4,500\",\"Year 3 | St Hugh's · Vientiane | $4,500 | Not included | $4,500\",\"Final 6 months (internship) | St Hugh's · Vientiane | $2,250 | Not included | $2,250\"]"
+    },
+    {
+      "model": "programme",
+      "field": "costNote",
+      "where": {
+        "slug": "bba-entrepreneurship-innovation-gen-ai"
+      },
+      "old": null,
+      "new": "Total tuition: $15,750 over 3.5 years ($4,500 a year). BBA scholarships are currently closed. You can pay in two halves: a deposit of half, and the other half later."
+    },
+    {
+      "model": "programme",
+      "field": "entryRequirements",
+      "where": {
+        "slug": "bba-entrepreneurship-innovation-gen-ai"
+      },
+      "old": null,
+      "new": "Age 17 or over, with a Mor 7 (M.7) certificate."
+    },
+    {
+      "model": "programme",
+      "field": "intakesJson",
+      "where": {
+        "slug": "bba-entrepreneurship-innovation-gen-ai"
+      },
+      "old": "[]",
+      "new": "[\"September, then every 6 weeks\"]"
+    },
+    {
+      "model": "programme",
+      "field": "applicationNotes",
+      "where": {
+        "slug": "bba-entrepreneurship-innovation-gen-ai"
+      },
+      "old": "Entry requirements and fees are confirmed by the admissions team. The 2026–27 Year 1 calendar in SHV's brochure is marked as an example (September start shown). Programme structure and modules are indicative and may change through academic review and quality assurance.",
+      "new": "Tuition is $15,750 over 3.5 years, payable in two halves: a deposit of half, and the other half later. BBA scholarships are currently closed. Intakes: September, then every 6 weeks. Programme structure and modules are indicative and may change through academic review and quality assurance."
+    },
+    {
+      "model": "pathway",
+      "field": "applicationNotes",
+      "where": {
+        "slug": "bba-entrepreneurship-innovation-nuol"
+      },
+      "old": "Entry requirements, fees and intake dates are confirmed by the admissions team.",
+      "new": "Tuition is $15,750 over 3.5 years, payable in two halves: a deposit of half, and the other half later. BBA scholarships are currently closed. Intakes: September, then every 6 weeks."
+    },
+    {
+      "model": "programme",
+      "field": "intakesJson",
+      "where": {
+        "slug": "ncuk-international-foundation-year"
+      },
+      "old": "[\"September\"]",
+      "new": "[\"September\",\"March\"]"
+    },
+    {
+      "model": "programme",
+      "field": "intakesJson",
+      "where": {
+        "slug": "ncuk-international-year-one-business-management"
+      },
+      "old": "[\"September\"]",
+      "new": "[\"September\",\"March\"]"
+    },
+    {
+      "model": "programme",
+      "field": "intakesJson",
+      "where": {
+        "slug": "bachelor-master-pathway-assumption-university"
+      },
+      "old": "[]",
+      "new": "[\"September\",\"March\"]"
     }
   ],
   "ensureMedia": [
@@ -620,19 +805,6 @@
       "usageStatus": "APPROVED",
       "consentStatus": "NOT_REQUIRED",
       "tagsJson": "[\"logo\", \"partner\", \"ncuk\"]"
-    },
-    {
-      "url": "/brand/buv-logo.svg",
-      "filename": "buv-logo.svg",
-      "mimeType": "image/svg+xml",
-      "width": 124,
-      "height": 72,
-      "alt": "British University Vietnam logo",
-      "credit": "British University Vietnam (buv.edu.vn)",
-      "kind": "LOGO",
-      "usageStatus": "APPROVED",
-      "consentStatus": "NOT_REQUIRED",
-      "tagsJson": "[\"logo\", \"partner\", \"british-university-vietnam\"]"
     },
     {
       "url": "/brand/nuol-logo.png",
@@ -668,34 +840,115 @@
     {
       "model": "partner",
       "where": {
-        "slug": "british-university-vietnam"
+        "slug": "national-university-of-laos"
       },
       "field": "logoMediaId",
-      "url": "/brand/buv-logo.svg"
+      "url": "/brand/nuol-logo.png"
+    },
+    {
+      "model": "university",
+      "where": {
+        "slug": "national-university-of-laos"
+      },
+      "field": "logoMediaId",
+      "url": "/brand/nuol-logo.png"
+    }
+  ],
+  "archive": [
+    {
+      "model": "programme",
+      "where": {
+        "slug": "bachelor-international-hospitality-management"
+      }
+    },
+    {
+      "model": "pathway",
+      "where": {
+        "slug": "bachelor-2-plus-2-british-university-vietnam"
+      }
     },
     {
       "model": "university",
       "where": {
         "slug": "british-university-vietnam"
-      },
-      "field": "logoMediaId",
-      "url": "/brand/buv-logo.svg"
+      }
     },
     {
       "model": "partner",
       "where": {
-        "slug": "national-university-of-laos"
-      },
-      "field": "logoMediaId",
-      "url": "/brand/nuol-logo.png"
+        "slug": "british-university-vietnam"
+      }
     },
     {
-      "model": "university",
+      "model": "destination",
       "where": {
-        "slug": "national-university-of-laos"
-      },
-      "field": "logoMediaId",
-      "url": "/brand/nuol-logo.png"
+        "slug": "vietnam"
+      }
+    },
+    {
+      "model": "document",
+      "where": {
+        "slug": "buv-international-hospitality-management-2-plus-2-2026-27"
+      }
+    },
+    {
+      "model": "faq",
+      "where": {
+        "question": "What is the 2+2 route with British University Vietnam?"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "contact",
+      "changes": [
+        {
+          "field": "addressLines",
+          "old": [
+            "Nonsavanh Village",
+            "Xaysetha District",
+            "Vientiane Capital",
+            "Lao PDR"
+          ],
+          "new": [
+            "Ban Nonsavanh",
+            "Saysettha District",
+            "Vientiane Capital",
+            "Laos"
+          ]
+        },
+        {
+          "field": "phones",
+          "old": [
+            "+856 20 5881 4648",
+            "+856 20 5245 1711",
+            "+856 20 5996 5564"
+          ],
+          "new": [
+            "+856 20 5881 4648",
+            "+856 20 5996 5564"
+          ]
+        },
+        {
+          "field": "studentPhone",
+          "old": "",
+          "new": "+856 20 5245 1711"
+        },
+        {
+          "field": "whatsapp",
+          "old": "",
+          "new": "+856 20 5881 4648"
+        },
+        {
+          "field": "officeHours",
+          "old": [
+            "Monday – Friday, 8:30 – 17:00 (to be confirmed)"
+          ],
+          "new": [
+            "Monday – Friday, 8:00 – 17:00"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -117,7 +117,7 @@ export default async function AboutPage() {
           items={[
             { label: "Why St Hugh's", description: "Why Laos, why SHV, why global — the evidence", href: "/why-st-hughs" },
             { label: "Programmes", description: "NCUK programmes, partner degree routes and Intensive English", href: "/programmes" },
-            { label: "Campus", description: "The facilities in Nonsavanh Village", href: "/campus" },
+            { label: "Campus", description: "The facilities in Ban Nonsavanh", href: "/campus" },
             { label: "For partners", description: "Information for universities, education partners and investors", href: "/for/partners" },
           ]}
         />

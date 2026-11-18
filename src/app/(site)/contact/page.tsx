@@ -14,7 +14,7 @@ import { FacebookIcon, LinkedinIcon, YoutubeIcon, InstagramIcon } from "@/compon
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Contact St Hugh's College Vientiane: address in Nonsavanh Village, phone, email, office hours, map and how to book a free consultation.",
+  description: "Contact St Hugh's College Vientiane: address in Ban Nonsavanh, phone, email, office hours, map and how to book a free consultation.",
   path: "/contact",
 });
 
@@ -91,6 +91,7 @@ export default async function ContactPage() {
               ) : null,
               pending: "Confirmed by the admissions team — use the enquiry form meanwhile",
             },
+            { label: "Current students", value: contact.studentPhone ? <a href={`tel:${contact.studentPhone.replace(/\s+/g, "")}`} className="hover:text-brand-soft">{contact.studentPhone}</a> : null },
             { label: "WhatsApp", value: whatsapp ? <a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="hover:text-brand-soft">{whatsapp}</a> : null, pending: "Published when confirmed" },
             { label: "Office hours", value: contact.officeHours.length ? contact.officeHours.join("; ") : null },
             { label: "Admissions contact", value: contact.admissionsContact || null },

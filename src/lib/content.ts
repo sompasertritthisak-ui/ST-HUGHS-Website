@@ -40,6 +40,7 @@ export const ContactSettingsSchema = z.object({
   shortName: z.string().default("SHV"),
   addressLines: z.array(z.string()).default([]),
   phones: z.array(z.string()).default([]),
+  studentPhone: z.string().optional().default(""),
   emails: z.array(z.string()).default([]),
   whatsapp: z.string().optional().default(""),
   officeHours: z.array(z.string()).default([]),

@@ -6,7 +6,7 @@ import { ConsultationBand } from "@/components/sections/consultation-band";
 
 export const metadata: Metadata = pageMetadata({
   title: "Scholarships",
-  description: "Scholarships and discounts for St Hugh's College Vientiane students: NCUK University Partner scholarships, British University Vietnam and ESDES awards, and BBA payment options.",
+  description: "Scholarships and discounts for St Hugh's College Vientiane students: NCUK University Partner scholarships, ESDES awards and BBA payment options.",
   path: "/scholarships",
 });
 

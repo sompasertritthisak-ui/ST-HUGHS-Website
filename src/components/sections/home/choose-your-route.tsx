@@ -6,22 +6,21 @@ import { SplitHeading } from "@/components/ui/split-heading";
 export type RouteLogo = { slug: string; logo?: string | null };
 
 /**
- * "Choose your route to a university degree" (management feedback, Dennis — mandatory). Six real routes, each with
+ * "Choose your route to a university degree" (management feedback, Dennis — mandatory). Five real routes, each with
  * the partner's logo from the CMS (CMS → Universities → Logo) or, until one is uploaded, a clean wordmark.
- * Phones: compact horizontal cards so all six fit in a few thumb-scrolls.
+ * Phones: compact horizontal cards so all five fit in a few thumb-scrolls.
  */
 const ROUTES = [
   { n: "01", kind: "International pathway", title: "NCUK University Pathways", body: "Check entry requirements, understand the International Foundation Year and build a shortlist from 100+ universities.", href: "/programmes/ncuk-international-foundation-year", uni: "ncuk-university-partners", wordmark: { main: "NCUK", sub: "University pathways" } },
-  { n: "02", kind: "Study in Laos", title: "St Hugh’s Bachelor courses", body: "A three-year bachelor’s degree taught in Lao on our Vientiane campus, with English and internships built in.", href: "/programmes/bba-entrepreneurship-innovation-gen-ai", logo: "/brand/shv-mark.png" },
-  { n: "03", kind: "Vietnam pathway", title: "British University Vietnam", body: "Two years at St Hugh’s, then two years at BUV in Hanoi: Bachelor in International Hospitality Management (2+2).", href: "/programmes/bachelor-international-hospitality-management", uni: "british-university-vietnam", wordmark: { main: "BUV", sub: "British University Vietnam" } },
-  { n: "04", kind: "Thailand pathway", title: "Assumption University", body: "One year at St Hugh’s, then three in Bangkok: a bachelor’s and a master’s in four years (1+3).", href: "/programmes/bachelor-master-pathway-assumption-university", uni: "assumption-university" },
-  { n: "05", kind: "France pathway", title: "ESDES Business School", body: "The Foundation Year at St Hugh’s, then three years in Lyon: Bachelor in International Business (1+3).", href: "/programmes/bachelor-international-business-esdes", uni: "esdes-lyon-business-school" },
-  { n: "06", kind: "Fast track", title: "NCUK International Year One", body: "Already finished a foundation year, A Levels or IB? Study the first year of a business degree here, then join Year 2 abroad.", href: "/programmes/ncuk-international-year-one-business-management", uni: "ncuk-university-partners", wordmark: { main: "NCUK", sub: "International Year One" } },
+  { n: "02", kind: "Study in Laos", title: "St Hugh’s Bachelor courses", body: "A 3.5-year bachelor’s degree taught in Lao on our Vientiane campus, with English and internships built in.", href: "/programmes/bba-entrepreneurship-innovation-gen-ai", logo: "/brand/shv-mark.png" },
+  { n: "03", kind: "Thailand pathway", title: "Assumption University", body: "One year at St Hugh’s, then three in Bangkok: a bachelor’s and a master’s in four years (1+3).", href: "/programmes/bachelor-master-pathway-assumption-university", uni: "assumption-university" },
+  { n: "04", kind: "France pathway", title: "ESDES Business School", body: "The Foundation Year at St Hugh’s, then three years in Lyon: Bachelor in International Business (1+3).", href: "/programmes/bachelor-international-business-esdes", uni: "esdes-lyon-business-school" },
+  { n: "05", kind: "Fast track", title: "NCUK International Year One", body: "Already finished a foundation year, A Levels or IB? Study the first year of a business degree here, then join Year 2 abroad.", href: "/programmes/ncuk-international-year-one-business-management", uni: "ncuk-university-partners", wordmark: { main: "NCUK", sub: "International Year One" } },
 ] as const;
 
 function Mark({ logo, wordmark, title }: { logo?: string | null; wordmark?: { main: string; sub: string }; title: string }) {
   if (logo) {
-    // Fit inside the slot: wide logos (NCUK, BUV) shrink to the slot's width instead of spilling under the title.
+    // Fit inside the slot: wide logos (NCUK) shrink to the slot's width instead of spilling under the title.
     // eslint-disable-next-line @next/next/no-img-element -- partner logos of mixed shapes
     return <img src={logo} alt={`${title} logo`} className="block h-auto max-h-14 w-auto max-w-full object-contain sm:max-h-20 sm:max-w-[9rem]" />;
   }
@@ -45,7 +44,7 @@ export function ChooseYourRoute({ logos }: { logos: RouteLogo[] }) {
           </Reveal>
           <Reveal className="lg:col-span-5" delay={80}>
             <p className="max-w-md text-[1.0625rem] leading-relaxed text-fg-muted text-pretty lg:ml-auto">
-              Compare six routes across Laos and abroad. See where each one begins, where it can lead and which fits your goals.
+              Compare five routes across Laos and abroad. See where each one begins, where it can lead and which fits your goals.
             </p>
           </Reveal>
         </div>
@@ -54,7 +53,7 @@ export function ChooseYourRoute({ logos }: { logos: RouteLogo[] }) {
           {ROUTES.map((r, i) => {
             const logo = "logo" in r ? r.logo : logoFor("uni" in r ? r.uni : undefined);
             return (
-              <Reveal key={r.n} as="li" delay={(i % 3) * 60} className="bg-bg">
+              <Reveal key={r.n} as="li" delay={(i % 3) * 60} className="bg-bg sm:last:col-span-2">
                 <Link href={r.href} className="group relative flex h-full items-center gap-4 px-5 py-4 transition-colors sm:items-stretch hover:bg-bg-hover sm:flex-col sm:gap-0 sm:p-7">
                   <span className="absolute right-5 top-4 font-display text-[1rem] text-fg-subtle tabular sm:right-7 sm:top-6">{r.n}</span>
                   <span className="flex w-24 min-w-0 shrink-0 items-center justify-center overflow-hidden sm:mb-6 sm:mt-6 sm:h-24 sm:w-full sm:overflow-visible">

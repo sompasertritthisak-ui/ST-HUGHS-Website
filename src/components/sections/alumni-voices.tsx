@@ -15,7 +15,7 @@ import { VideoTestimonial } from "@/components/media/video-testimonial";
 const PLACEHOLDERS = [
   { title: "From Vientiane to Lyon", caption: "Foundation Year → ESDES Business School", poster: "/media/partners/esdes-lyon-campus.jpg" },
   { title: "From Vientiane to Bangkok", caption: "Bachelor's + Master's (1+3)", poster: "/media/partners/assumption-university-campus.jpg" },
-  { title: "From Vientiane to Hanoi", caption: "International Hospitality Management (2+2)", poster: "/media/partners/british-university-vietnam-campus.jpg" },
+  { title: "From Vientiane to the UK", caption: "Foundation Year → NCUK University Partners", poster: "/media/students/shv-classroom-teacher.jpg" },
 ];
 
 export async function AlumniVoices({ variant = "home" }: { variant?: "home" | "page" }) {

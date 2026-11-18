@@ -19,20 +19,22 @@ const FLAGSHIPS = [
   {
     slug: "bba-entrepreneurship-innovation-gen-ai",
     badge: "Degree in Laos",
+    cta: "Ask about paying in two halves",
     name: "Bachelor of Business Administration",
     image: { src: "/media/students/Class_1.jpg", alt: "Students in class at St Hugh's College Vientiane" },
-    strengths: ["Lower cost: all three years at home", "UK and French course content, taught in Lao", "English from A1 to B2 alongside your degree", "Three years instead of four", "Regular internships for real experience"],
+    strengths: ["Lower cost: every year at home", "UK and French course content, taught in Lao", "English from A1 to B2 alongside your degree", "3.5 years instead of four", "Regular internships for real experience"],
   },
   {
     slug: "ncuk-international-foundation-year",
     badge: "Study abroad",
+    cta: "Check scholarship eligibility",
     name: "NCUK International Foundation Year",
     image: { src: "/media/students/shv-classroom-teacher.jpg", alt: "A lecturer teaching a small class at St Hugh's College Vientiane" },
     strengths: ["Official NCUK Study Centre in Laos", "Progress to 100+ universities worldwide", "Nine months in Vientiane before you go", "Academic English built in"],
   },
 ] as const;
 
-const SHORT_COURSES = ["Bartending", "Barista skills", "Etiquette", "Speak like a TED talk"];
+const SHORT_COURSES = ["Bartending (available soon)", "Barista skills (available soon)", "Etiquette", "Speak like a TED talk"];
 
 function firstYearCost(p: Programme) {
   const row = parseCostRows(parseStringArray(p.costRowsJson))[0];
@@ -61,7 +63,7 @@ export function ProgrammesAtAGlance({ programmes }: { programmes: ProgrammeWithH
 
         {/* The two flagships, side by side with equal weight */}
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:gap-6">
-          {flagships.map(({ p, badge, name, image, strengths, slug }, i) => {
+          {flagships.map(({ p, badge, cta, name, image, strengths, slug }, i) => {
             const programme = p!;
             const cost = firstYearCost(programme);
             const facts = [
@@ -89,7 +91,7 @@ export function ProgrammesAtAGlance({ programmes }: { programmes: ProgrammeWithH
                       ))}
                     </dl>
                     <Link href="/enquire?topic=scholarships" className="mt-3 inline-flex min-h-11 items-center gap-2 self-start text-[0.9375rem] font-semibold text-brand hover:text-brand-deep">
-                      <Award aria-hidden className="size-4" strokeWidth={2} /> Check scholarship eligibility <ArrowRight aria-hidden className="size-4" strokeWidth={2} />
+                      <Award aria-hidden className="size-4" strokeWidth={2} /> {cta} <ArrowRight aria-hidden className="size-4" strokeWidth={2} />
                     </Link>
                     <ul className="mt-3 grid gap-2">
                       {strengths.map((s) => (

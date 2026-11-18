@@ -9,6 +9,8 @@
  *     changes — CMS edits always win.
  *   • "set": change a short label only where the field still equals the old value exactly (optionally only on the
  *     record matching "where", e.g. { "slug": "…" }).
+ *   • "archive": take a retired record off the public site (status ARCHIVED). It stays in the CMS and can be restored.
+ *   • "settings": change one field of a JSON site setting, only where it still equals the old value.
  * The applied version is recorded in SiteSetting "system.contentPatchVersion", so later starts skip it.
  * Usage: node scripts/apply-content-patches.mjs [--dry-run]
  */
@@ -79,6 +81,28 @@ export async function applyContentPatches(prisma, { dryRun = false, log = consol
       applied++;
       log(`[content-patches] ${l.model} ${row.slug ?? row.id}: ${l.field} → ${l.url}`);
       if (!dryRun) await delegate.update({ where: { id: row.id }, data: { [l.field]: media.id } });
+    }
+  }
+  for (const a of patch.archive ?? []) {
+    const delegate = prisma[a.model];
+    if (!delegate) continue;
+    const rows = await delegate.findMany({ where: { ...a.where, status: { not: "ARCHIVED" } } });
+    for (const row of rows) {
+      applied++;
+      log(`[content-patches] ${a.model} ${row.slug ?? row.id}: archived`);
+      if (!dryRun) await delegate.update({ where: { id: row.id }, data: { status: "ARCHIVED" } });
+    }
+  }
+  for (const s of patch.settings ?? []) {
+    const row = await prisma.siteSetting.findUnique({ where: { key: s.key } });
+    if (!row) continue;
+    const value = JSON.parse(row.valueJson);
+    const changed = s.changes.filter((c) => JSON.stringify(value[c.field] ?? "") === JSON.stringify(c.old));
+    for (const c of changed) value[c.field] = c.new;
+    if (changed.length) {
+      applied += changed.length;
+      log(`[content-patches] siteSetting ${s.key}: ${changed.map((c) => c.field).join(", ")}`);
+      if (!dryRun) await prisma.siteSetting.update({ where: { key: s.key }, data: { valueJson: JSON.stringify(value) } });
     }
   }
   for (const model of MODELS) {

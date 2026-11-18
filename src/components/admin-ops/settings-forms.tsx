@@ -75,7 +75,10 @@ export function ContactSettingsForm({ value, canEdit }: { value: ContactSettings
       <StringList name="addressLines" label="Address lines" initial={value.addressLines} errors={err} disabled={ro} />
       <StringList name="phones" label="Phones" initial={value.phones} placeholder="+856 20 …" errors={err} disabled={ro} type="tel" />
       <StringList name="emails" label="Emails" initial={value.emails} placeholder="admissions@…" errors={err} disabled={ro} type="email" />
-      <StringList name="officeHours" label="Office hours" initial={value.officeHours} placeholder="Monday – Friday, 8:30 – 17:00" errors={err} disabled={ro} />
+      <StringList name="officeHours" label="Office hours" initial={value.officeHours} placeholder="Monday – Friday, 8:00 – 17:00" errors={err} disabled={ro} />
+      <Field label="Current students phone" htmlFor="studentPhone" hint="Shown on the Contact page, for current students only." error={err.studentPhone}>
+        <Input id="studentPhone" name="studentPhone" type="tel" defaultValue={value.studentPhone} className={compact} readOnly={ro} />
+      </Field>
       <Field label="WhatsApp" htmlFor="whatsapp" hint="International format, digits only preferred." error={err.whatsapp}>
         <Input id="whatsapp" name="whatsapp" defaultValue={value.whatsapp} className={compact} readOnly={ro} />
       </Field>
