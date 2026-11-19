@@ -13,6 +13,8 @@
  *   • "purge": permanently delete an already-archived record (media: only if no live record uses it). Links to it
  *     are cleared first; enquiries keep a note of what they asked about.
  *   • "settings": change one field of a JSON site setting, only where it still equals the old value.
+ *   • "ensureNav": add a top-level menu link after the link to "after" (later links move down one), only if the menu
+ *     has no link to that href yet — one an editor hid or renamed in the CMS is left alone.
  * The applied version is recorded in SiteSetting "system.contentPatchVersion", so later starts skip it.
  * Usage: node scripts/apply-content-patches.mjs [--dry-run]
  */
@@ -143,6 +145,19 @@ export async function applyContentPatches(prisma, { dryRun = false, log = consol
       applied++;
       log(`[content-patches] ${p.model} ${row.slug ?? row.url ?? row.id}: deleted`);
       if (!dryRun) await purgeRow(prisma, p.model, row);
+    }
+  }
+  for (const n of patch.ensureNav ?? []) {
+    const top = { menu: n.menu, parentId: null, locale: "en" };
+    if (await prisma.navigationItem.findFirst({ where: { menu: n.menu, href: n.href } })) continue;
+    const after = await prisma.navigationItem.findFirst({ where: { ...top, href: n.after } });
+    const last = await prisma.navigationItem.findFirst({ where: top, orderBy: { order: "desc" } });
+    const order = after ? after.order + 1 : (last?.order ?? -1) + 1;
+    applied++;
+    log(`[content-patches] navigation ${n.menu}: + ${n.label} (${n.href})`);
+    if (!dryRun) {
+      await prisma.navigationItem.updateMany({ where: { ...top, order: { gte: order } }, data: { order: { increment: 1 } } });
+      await prisma.navigationItem.create({ data: { menu: n.menu, label: n.label, href: n.href, order, description: n.description ?? null } });
     }
   }
   for (const s of patch.settings ?? []) {

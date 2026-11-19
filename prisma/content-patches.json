@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-19-esdes-countries-partner-cleanup",
+  "version": "2026-11-19-films-menu",
   "replace": [
     {
       "old": "Bachelor's + Master's Pathway (1+3) with Assumption University — SIMBA",
@@ -934,6 +934,21 @@
       "where": {
         "url": "/media/partners/british-university-vietnam-campus.jpg"
       }
+    }
+  ],
+  "ensureNav": [
+    {
+      "menu": "HEADER",
+      "label": "Films",
+      "href": "/films",
+      "after": "/student-life",
+      "description": "The campus, our teachers and university visits, on film"
+    },
+    {
+      "menu": "FOOTER",
+      "label": "Films",
+      "href": "/films",
+      "after": "/campus"
     }
   ]
 }

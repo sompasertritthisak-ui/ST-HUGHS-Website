@@ -150,6 +150,7 @@ async function main() {
     ["Universities", "/universities", "Partner and network universities"],
     ["Destinations", "/destinations", "Where SHV pathways can lead"],
     ["Student life", "/student-life", "Learning, community and campus"],
+    ["Films", "/films", "The campus, our teachers and university visits, on film"],
     ["Admissions", "/admissions", "How to apply, step by step"],
     ["News", "/news", "Announcements and insights"],
   ];
@@ -166,6 +167,7 @@ async function main() {
     ["International students", "/international-students"],
     ["Student life", "/student-life"],
     ["Campus", "/campus"],
+    ["Films", "/films"],
     ["Careers and employability", "/careers"],
     ["News and insights", "/news"],
     ["Resources", "/resources"],
