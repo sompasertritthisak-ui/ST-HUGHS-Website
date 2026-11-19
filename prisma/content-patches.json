@@ -1,10 +1,6 @@
 {
-  "version": "2026-11-19-bba-duration",
+  "version": "2026-11-19-esdes-countries-partner-cleanup",
   "replace": [
-    {
-      "old": "Bachelor in International Hospitality Management (2+2 with British University Vietnam)",
-      "new": "Bachelor in International Hospitality Management (2+2, Hanoi)"
-    },
     {
       "old": "Bachelor's + Master's Pathway (1+3) with Assumption University — SIMBA",
       "new": "Bachelor's + Master's Pathway (1+3) — SIMBA"
@@ -338,10 +334,6 @@
       "new": "+856 20 5996 5564"
     },
     {
-      "old": "NCUK Foundation Year and Year One, bachelor pathways with BUV, Assumption and ESDES, the St Hugh's BBA taught in Lao, and Intensive English",
-      "new": "NCUK International Foundation Year and International Year One, partner degrees in Vietnam, Thailand and France, the St Hugh's BBA taught in Lao, and Intensive English"
-    },
-    {
       "old": "Start your international degree in Vientiane. Finish it with a partner university abroad, or here at home.",
       "new": "We believe learning is a lifelong journey, and our purpose is to create opportunities for every student to go further."
     },
@@ -362,60 +354,8 @@
       "new": "NCUK states that students can \"progress to one of 100+ universities – including 11 in the QS World Top 100\", and that International Year One students receive guaranteed entry to Year 2 at NCUK University Partners. Entry depends"
     },
     {
-      "old": "direct pathway partnerships with British University Vietnam (2+2 Bachelor in International Hospitality Management, Hanoi), Assumption University",
-      "new": "direct pathway partnerships with Assumption University"
-    },
-    {
-      "old": "direct pathway partnerships with British University Vietnam (2+2 Bachelor in International Hospitality Management), Assumption University",
-      "new": "direct pathway partnerships with Assumption University"
-    },
-    {
-      "old": "— 2+2 with British University Vietnam, 1+3 Bachelor's",
-      "new": "— 1+3 Bachelor's"
-    },
-    {
-      "old": "2+2 with British University Vietnam, 1+3 with Assumption University and 1+3 with ESDES",
-      "new": "1+3 with Assumption University and 1+3 with ESDES"
-    },
-    {
-      "old": ", and for the 2+2 with British University Vietnam IELTS 4.5 or equivalent.",
-      "new": "."
-    },
-    {
-      "old": " 2+2 with British University Vietnam: IELTS 4.5 or equivalent.",
-      "new": ""
-    },
-    {
-      "old": "(BUV, Assumption University, ESDES)",
-      "new": "(Assumption University, ESDES)"
-    },
-    {
-      "old": "(British University Vietnam, RMIT Vietnam)",
-      "new": "(RMIT Vietnam)"
-    },
-    {
-      "old": "the 2+2 with British University Vietnam is estimated at $48.6k over four years ($40.9k with a 25% BUV scholarship);",
-      "new": "the St Hugh's BBA is $15,750 in tuition over 3.5 years;"
-    },
-    {
-      "old": "British University Vietnam advertises scholarships of 100%, 50% and 25% for the 2026 intake of the 2+2 route. ESDES Business School may award",
-      "new": "ESDES Business School may award"
-    },
-    {
-      "old": "The NCUK International Foundation Year, the International Year One and the 2+2 with British University Vietnam start in September. Intake dates for the other programmes,",
-      "new": "The NCUK International Foundation Year, the International Year One and the 1+3 with Assumption University start in September and March. The St Hugh's BBA starts in September, then every 6 weeks. Intake dates for the other programmes,"
-    },
-    {
       "old": "partner degrees in Vietnam, Thailand and France",
       "new": "partner degrees in Thailand and France"
-    },
-    {
-      "old": "ESDES Business School (France), British University Vietnam and Assumption University (Thailand)",
-      "new": "ESDES Business School (France) and Assumption University (Thailand)"
-    },
-    {
-      "old": "NCUK International Foundation Year, the 2+2 with British University Vietnam (IELTS 4.5), or another route.",
-      "new": "NCUK International Foundation Year or another route."
     },
     {
       "old": "September start. Book a free consultation to check your qualifications and English level",
@@ -458,8 +398,8 @@
       "new": "The BBA starts in September, then every 6 weeks."
     },
     {
-      "old": "extend the map to Hanoi, Bangkok and Lyon",
-      "new": "extend the map to Bangkok and Lyon"
+      "old": "partner campus: United Kingdom (London; Glasgow, University of Strathclyde), Vietnam (Ho Chi Minh City University of Technology), Italy (Rome, LUMSA), United States (New York, St. John's University), Hungary (Pécs), Morocco (Casablanca, ESCA Business School) or Brazil (Rio de Janeiro, PUCPR)",
+      "new": "partner campus in the United Kingdom, Vietnam, Italy, the United States, Hungary, Morocco or Brazil ([see ESDES partner universities](https://www.esdes.fr/en/welcome/about-esdes/international-school/partner-universities/))"
     }
   ],
   "set": [
@@ -880,50 +820,7 @@
       "url": "/brand/nuol-logo.png"
     }
   ],
-  "archive": [
-    {
-      "model": "programme",
-      "where": {
-        "slug": "bachelor-international-hospitality-management"
-      }
-    },
-    {
-      "model": "pathway",
-      "where": {
-        "slug": "bachelor-2-plus-2-british-university-vietnam"
-      }
-    },
-    {
-      "model": "university",
-      "where": {
-        "slug": "british-university-vietnam"
-      }
-    },
-    {
-      "model": "partner",
-      "where": {
-        "slug": "british-university-vietnam"
-      }
-    },
-    {
-      "model": "destination",
-      "where": {
-        "slug": "vietnam"
-      }
-    },
-    {
-      "model": "document",
-      "where": {
-        "slug": "buv-international-hospitality-management-2-plus-2-2026-27"
-      }
-    },
-    {
-      "model": "faq",
-      "where": {
-        "question": "What is the 2+2 route with British University Vietnam?"
-      }
-    }
-  ],
+  "archive": [],
   "settings": [
     {
       "key": "contact",
@@ -975,6 +872,68 @@
           ]
         }
       ]
+    }
+  ],
+  "purge": [
+    {
+      "model": "faq",
+      "where": {
+        "question": "What is the 2+2 route with British University Vietnam?"
+      }
+    },
+    {
+      "model": "document",
+      "where": {
+        "slug": "buv-international-hospitality-management-2-plus-2-2026-27"
+      }
+    },
+    {
+      "model": "pathway",
+      "where": {
+        "slug": "bachelor-2-plus-2-british-university-vietnam"
+      }
+    },
+    {
+      "model": "programme",
+      "where": {
+        "slug": "bachelor-international-hospitality-management"
+      }
+    },
+    {
+      "model": "university",
+      "where": {
+        "slug": "british-university-vietnam"
+      }
+    },
+    {
+      "model": "partner",
+      "where": {
+        "slug": "british-university-vietnam"
+      }
+    },
+    {
+      "model": "destination",
+      "where": {
+        "slug": "vietnam"
+      }
+    },
+    {
+      "model": "media",
+      "where": {
+        "url": "/documents/shv-buv-hospitality-management-2-plus-2-2026-27.pdf"
+      }
+    },
+    {
+      "model": "media",
+      "where": {
+        "url": "/brand/buv-logo.svg"
+      }
+    },
+    {
+      "model": "media",
+      "where": {
+        "url": "/media/partners/british-university-vietnam-campus.jpg"
+      }
     }
   ]
 }

@@ -8,10 +8,10 @@ screenshots at 1440px and 390px (no horizontal overflow, no console errors).
 | Definition of done item | Status | Notes |
 |---|---|---|
 | Public website works | ✅ | 40+ routes, all 200; 404 page; sitemap + robots |
-| Programme pages | ✅ | 7 published, all VERIFIED from official decks: NCUK IFY (SHV 1+3 facts), NCUK IYOne, BUV 2+2 Hospitality, Assumption 1+3 Bachelor+Master (SIMBA), ESDES 1+3 International Business, Intensive English (LANGUAGE), BBA Entrepreneurship & Innovation Gen AI (SHV+NUOL). Generic placeholder routes removed. Fee estimates published under "Estimated cost of study 2026–27" with the decks' disclaimer |
-| Pathway pages | ✅ | 10 published VERIFIED routes: 5 NCUK network routes + BUV 2+2, Assumption 1+3, ESDES 1+3, BBA (2+1+internship, NUOL) and Intensive English → IFY |
-| University directory | ✅ | NCUK network + BUV, Assumption, ESDES (DIRECT_PARTNER, VERIFIED, logos attached), Nottingham (NCUK_NETWORK progression destination, VERIFIED) and NUOL (DIRECT_PARTNER, VERIFIED) |
-| Destinations | ✅ | 10 destinations, all VERIFIED (France, Vietnam, Thailand, Malaysia from decks; Lao PDR added for the NUOL-awarded BBA) |
+| Programme pages | ✅ | 6 published, all VERIFIED from official decks: NCUK IFY (SHV 1+3 facts), NCUK IYOne, Assumption 1+3 Bachelor+Master (SIMBA), ESDES 1+3 International Business, Intensive English (LANGUAGE), BBA Entrepreneurship & Innovation Gen AI (SHV+NUOL). Generic placeholder routes removed. Fee estimates published under "Estimated cost of study 2026–27" with the decks' disclaimer |
+| Pathway pages | ✅ | 9 published VERIFIED routes: 5 NCUK network routes + Assumption 1+3, ESDES 1+3, BBA (2+1+internship, NUOL) and Intensive English → IFY |
+| University directory | ✅ | NCUK network + Assumption, ESDES (DIRECT_PARTNER, VERIFIED, logos attached), Nottingham (NCUK_NETWORK progression destination, VERIFIED) and NUOL (DIRECT_PARTNER, VERIFIED) |
+| Destinations | ✅ | 9 destinations, all VERIFIED (France, Thailand, Malaysia from decks; Lao PDR added for the NUOL-awarded BBA) |
 | Pathway Explorer | ✅ | URL-addressable, SVG route map, analytics events |
 | Comparison | ✅ | `/compare?items=` up to 3 |
 | Pathway Finder | ✅ | rule-based, labelled as guidance |
@@ -31,15 +31,15 @@ screenshots at 1440px and 390px (no horizontal overflow, no console errors).
 
 ## What SHV must supply before launch
 1. **Photography** — eight real photographs curated from the decks are seeded and attached (IFY,
-   Intensive English, BUV, Assumption and ESDES programme heroes; France/Vietnam/Thailand destination
+   Intensive English, Assumption and ESDES programme heroes; France/Thailand destination
    heroes; entrance, classrooms and smart-classroom facilities). The two classroom photos show
    identifiable students and carry `consentStatus = PENDING` — record consent in `/admin/media`.
    The remaining facilities still use named `Plate` placeholders: the facilities photo folder shared on
    Google Drive was not publicly accessible, so those images could not be retrieved — upload them in
    `/admin/media`. The Language Centre logo and the ESDES/UCLy library photo are in the library but
    not attached.
-2. **Verification** — BUV, Assumption University, ESDES and NUOL are now VERIFIED direct partners and
-   France, Vietnam, Thailand and Malaysia are VERIFIED destinations (all sourced to deck pages in
+2. **Verification** — Assumption University, ESDES and NUOL are now VERIFIED direct partners and
+   France, Thailand and Malaysia are VERIFIED destinations (all sourced to deck pages in
    `sourceNote`). Nottingham is VERIFIED as an NCUK progression destination only. Still pending:
    B-YOU Education Center (IN_REVIEW), two DRAFT student stories (Vanhnaphone Bounnapol, "Namnueng")
    awaiting consent, and the DRAFT Assumption-signing news article awaiting its date. Facts the decks

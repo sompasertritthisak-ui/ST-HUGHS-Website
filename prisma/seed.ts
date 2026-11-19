@@ -892,7 +892,7 @@ _${FEE_DISCLAIMER}_`,
 
 - **Year 1 (IFY) — St Hugh's College Vientiane:** build the skills to begin your international journey
 - **Year 2 (ESDES Year 1) — Lyon:** build strong business foundations
-- **Year 3 (ESDES Year 2) — Lyon:** expand your skills and experience the world — students can spend **four months abroad**, fully immersed at a partner campus: United Kingdom (London; Glasgow, University of Strathclyde), Vietnam (Ho Chi Minh City University of Technology), Italy (Rome, LUMSA), United States (New York, St. John's University), Hungary (Pécs), Morocco (Casablanca, ESCA Business School) or Brazil (Rio de Janeiro, PUCPR)
+- **Year 3 (ESDES Year 2) — Lyon:** expand your skills and experience the world — students can spend **four months abroad**, fully immersed at a partner campus in the United Kingdom, Vietnam, Italy, the United States, Hungary, Morocco or Brazil ([see ESDES partner universities](https://www.esdes.fr/en/welcome/about-esdes/international-school/partner-universities/))
 - **Year 4 (ESDES Year 3) — Lyon:** specialise and prepare for your career
 
 The Bachelor in International Business is taught **100% in English**.

@@ -10,6 +10,8 @@
  *   • "set": change a short label only where the field still equals the old value exactly (optionally only on the
  *     record matching "where", e.g. { "slug": "…" }).
  *   • "archive": take a retired record off the public site (status ARCHIVED). It stays in the CMS and can be restored.
+ *   • "purge": permanently delete an already-archived record (media: only if no live record uses it). Links to it
+ *     are cleared first; enquiries keep a note of what they asked about.
  *   • "settings": change one field of a JSON site setting, only where it still equals the old value.
  * The applied version is recorded in SiteSetting "system.contentPatchVersion", so later starts skip it.
  * Usage: node scripts/apply-content-patches.mjs [--dry-run]
@@ -52,6 +54,41 @@ function patchField(value, replace) {
   return swap(value, replace);
 }
 
+/** Optional links that point at a purged record: [model, field]. They are cleared before the delete. */
+const REFERENCES = {
+  programme: [["enquiry", "programmeId"], ["pathway", "programmeId"], ["studentStory", "programmeId"], ["newsArticle", "relatedProgrammeId"], ["faq", "programmeId"]],
+  destination: [["enquiry", "destinationId"], ["university", "destinationId"], ["pathway", "destinationId"], ["studentStory", "destinationId"]],
+  pathway: [["studentStory", "pathwayId"]],
+  university: [["pathway", "universityId"], ["studentStory", "universityId"], ["newsArticle", "relatedUniversityId"]],
+  media: [
+    ["programme", "heroMediaId"], ["destination", "heroMediaId"], ["university", "logoMediaId"], ["partner", "logoMediaId"],
+    ["studentStory", "photoMediaId"], ["faculty", "photoMediaId"], ["facility", "photoMediaId"], ["newsArticle", "heroMediaId"],
+    ["event", "heroMediaId"], ["document", "mediaId"], ["page", "ogImageId"],
+  ],
+};
+
+async function mediaInUse(prisma, id) {
+  for (const [model, field] of REFERENCES.media) {
+    if (await prisma[model].count({ where: { [field]: id, status: { not: "ARCHIVED" } } })) return true;
+  }
+  return false;
+}
+
+async function purgeRow(prisma, model, row) {
+  for (const [ref, field] of REFERENCES[model] ?? []) {
+    if (ref === "enquiry") {
+      // Keep what the lead asked about: counsellors still see it as a note once the record is gone.
+      const label = row.title ?? row.name ?? row.slug;
+      for (const e of await prisma.enquiry.findMany({ where: { [field]: row.id }, select: { id: true } })) {
+        await prisma.enquiryNote.create({ data: { enquiryId: e.id, body: `Enquired about "${label}" (removed from the website).` } });
+      }
+    }
+    await prisma[ref].updateMany({ where: { [field]: row.id }, data: { [field]: null } });
+  }
+  await prisma.revision.deleteMany({ where: { entityId: row.id } });
+  await prisma[model].delete({ where: { id: row.id } });
+}
+
 export async function applyContentPatches(prisma, { dryRun = false, log = console.log } = {}) {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "prisma", "content-patches.json");
   const patch = JSON.parse(readFileSync(file, "utf8"));
@@ -91,6 +128,21 @@ export async function applyContentPatches(prisma, { dryRun = false, log = consol
       applied++;
       log(`[content-patches] ${a.model} ${row.slug ?? row.id}: archived`);
       if (!dryRun) await delegate.update({ where: { id: row.id }, data: { status: "ARCHIVED" } });
+    }
+  }
+  for (const p of patch.purge ?? []) {
+    const delegate = prisma[p.model];
+    if (!delegate) continue;
+    // Only records already archived are deleted, so a slug reused for live content is never touched.
+    const where = p.model === "media" ? p.where : { ...p.where, status: "ARCHIVED" };
+    for (const row of await delegate.findMany({ where })) {
+      if (p.model === "media" && (await mediaInUse(prisma, row.id))) {
+        log(`[content-patches] media ${row.url}: still used by live content, kept`);
+        continue;
+      }
+      applied++;
+      log(`[content-patches] ${p.model} ${row.slug ?? row.url ?? row.id}: deleted`);
+      if (!dryRun) await purgeRow(prisma, p.model, row);
     }
   }
   for (const s of patch.settings ?? []) {
