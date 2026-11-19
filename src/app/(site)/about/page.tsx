@@ -12,6 +12,8 @@ import { Plate } from "@/components/ui/plate";
 import { Reveal } from "@/components/ui/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Milestones } from "@/components/sections/home/milestones";
+import { FilmSection } from "@/components/media/film-section";
+import { FILMS } from "@/content/films";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug("about");
@@ -49,6 +51,15 @@ export default async function AboutPage() {
       </Section>
 
       <Milestones />
+
+      <FilmSection
+        id="visit"
+        eyebrow="On film"
+        title="Welcoming the UK Prime Minister's Trade Envoy"
+        lede="H.E. Matt Western MP visited the campus, toured the classrooms and sat down with students and staff."
+        lead={FILMS.tradeEnvoy}
+        more={[FILMS.campusTour]}
+      />
 
       {bodyBlocks.length ? <BlockRenderer blocks={bodyBlocks} fallbackTitle={page?.title ?? "About"} /> : null}
 

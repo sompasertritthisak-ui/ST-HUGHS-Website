@@ -13,6 +13,8 @@ import { Accordion } from "@/components/ui/accordion";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { VerificationBadge } from "@/components/ui/verification-badge";
+import { FilmSection } from "@/components/media/film-section";
+import { FILMS } from "@/content/films";
 
 export const metadata: Metadata = pageMetadata({
   title: "Campus",
@@ -52,6 +54,15 @@ export default async function CampusPage() {
             </div>
           </div>
         }
+      />
+
+      <FilmSection
+        id="tour"
+        eyebrow="Campus tour"
+        title="Walk the campus in under a minute"
+        lede="Filmed on campus: every room you would see on a visit, in the order you would see it."
+        lead={FILMS.campusTour}
+        more={[FILMS.aDay]}
       />
 
       {groups.length ? (

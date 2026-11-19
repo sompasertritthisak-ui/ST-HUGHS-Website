@@ -15,4 +15,6 @@ export const CINEMATIC = {
   world: { poster: "/media/cinematic/poster-world.jpg", position: "50% 18%" },
   campus: { poster: "/media/cinematic/poster-world.jpg", position: "12% 62%" },
   finale: { src: "/media/cinematic/finale.mp4", poster: "/media/cinematic/poster-finale.jpg" },
+  /** Real footage, not generated: 8 s cut from SHV's orientation-day film (scripts/videos), silent. */
+  campusLife: { src: "/media/cinematic/campus-life.mp4", poster: "/media/cinematic/poster-campus-life.jpg" },
 } satisfies Record<string, SceneMedia | string>;

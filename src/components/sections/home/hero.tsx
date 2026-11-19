@@ -2,6 +2,8 @@ import { CtaTrio } from "@/components/ui/cta-trio";
 import { GlobeStage } from "@/components/three/globe-stage";
 import type { GlobeDestination } from "@/components/three/geo";
 import type { MessagingSettings } from "@/lib/content";
+import { FilmDialogButton } from "@/components/media/film-player";
+import { FILMS } from "@/content/films";
 import { HeroMotion } from "./hero-motion";
 
 const WORD_BASE_DELAY = 480; // let the loading plate begin to dissolve first
@@ -69,9 +71,10 @@ export function Hero({
           <div className="anim-fade-up mt-7 lg:mt-10" style={{ animationDelay: `${supportDelay + 120}ms` }}>
             <CtaTrio size="lg" />
           </div>
-          <p className="anim-fade-up mt-6 hidden font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg-subtle lg:block" style={{ animationDelay: `${supportDelay + 240}ms` }}>
-            Drag the globe · Click a destination
-          </p>
+          <div className="anim-fade-up mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 lg:mt-8" style={{ animationDelay: `${supportDelay + 240}ms` }}>
+            <FilmDialogButton film={FILMS.aDay} label="Watch the film" />
+            <p className="hidden font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg-subtle lg:block">Drag the globe · Click a destination</p>
+          </div>
           <span aria-hidden className="scroll-cue anim-fade-up mt-8 hidden opacity-50 lg:block" style={{ animationDelay: `${supportDelay + 400}ms`, height: "1.75rem" }} />
         </div>
 

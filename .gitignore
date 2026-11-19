@@ -55,3 +55,6 @@ screenshots/
 
 # build-time schema copy (provider chosen from DATABASE_URL)
 prisma/.schema.build.prisma
+
+# Local copies of the R2 films (scripts/videos) for previewing; production streams them from R2
+/public/video/

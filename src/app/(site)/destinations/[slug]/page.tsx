@@ -14,6 +14,8 @@ import { Plate } from "@/components/ui/plate";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { FilmSection } from "@/components/media/film-section";
+import { FILMS_FOR_DESTINATION } from "@/content/films";
 
 type Params = Promise<{ slug: string }>;
 
@@ -79,6 +81,14 @@ export default async function DestinationPage({ params }: { params: Params }) {
           ]}
         />
       </Section>
+
+      {FILMS_FOR_DESTINATION[destination.slug] ? (
+        <FilmSection
+          title={`${destination.country} universities, on our campus`}
+          lede="Universities come to Vientiane: students meet admissions staff and apply in person."
+          {...FILMS_FOR_DESTINATION[destination.slug]}
+        />
+      ) : null}
 
       <Section eyebrow="Requirements" title="What you need for this destination" lede="Requirements are set by the receiving university and course. An advisor will explain what applies to your chosen route.">
         <Prose text={destination.requirements} pending="Requirements are published per route once confirmed." />

@@ -13,6 +13,8 @@ import { Reveal } from "@/components/ui/reveal";
 import { Accordion } from "@/components/ui/accordion";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
+import { FilmSection } from "@/components/media/film-section";
+import { FILMS } from "@/content/films";
 
 export const metadata: Metadata = pageMetadata({
   title: "Student life",
@@ -39,6 +41,13 @@ export default async function StudentLifePage() {
         lede="The year in Vientiane is where the route begins. Student life at SHV is shown here with real photography and confirmed activity — nothing staged, nothing borrowed."
       />
 
+      <FilmSection
+        title="A day at St Hugh's"
+        lede="Classes, the library, the café and the football pitch, then the first morning of a new intake."
+        lead={FILMS.aDay}
+        more={[FILMS.orientation]}
+      />
+
       <Section eyebrow="Learning" title="How you learn" lede="What the published programmes tell us about the way teaching is structured.">
         <ul className="divide-y divide-line border-y border-line">
           <li className="grid gap-2 py-5 sm:grid-cols-12 sm:gap-6">
@@ -55,6 +64,16 @@ export default async function StudentLifePage() {
           </li>
         </ul>
       </Section>
+
+      <FilmSection
+        id="teachers"
+        eyebrow="Meet the teacher"
+        title="The people who teach you"
+        lede="Short films with our teachers about how they teach and what you take from their classes, with Lao subtitles."
+        lead={FILMS.donMckay}
+        more={[FILMS.toulany]}
+        allLink={false}
+      />
 
       <Section eyebrow="In pictures" title="Life around the campus" lede="Photos from around the campus. More are added through the year." layout="full">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-12">

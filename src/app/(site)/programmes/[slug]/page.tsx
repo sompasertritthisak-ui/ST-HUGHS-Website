@@ -25,6 +25,8 @@ import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ReadMore } from "@/components/ui/read-more";
+import { FilmSection } from "@/components/media/film-section";
+import { FILMS_FOR_PROGRAMME } from "@/content/films";
 
 type Params = Promise<{ slug: string }>;
 
@@ -42,6 +44,7 @@ export default async function ProgrammePage({ params }: { params: Params }) {
   const [programme, messaging] = await Promise.all([getProgrammeBySlug(slug), getMessagingSettings()]);
   if (!programme) notFound();
   const news = await getRelatedNews({ programmeSlug: programme.slug, take: 3 });
+  const films = FILMS_FOR_PROGRAMME[programme.slug];
 
   const intakes = parseStringArray(programme.intakesJson);
   const routes = parseStringArray(programme.subjectRoutesJson);
@@ -112,6 +115,10 @@ export default async function ProgrammePage({ params }: { params: Params }) {
           <Prose text={programme.description} markdown pending="Full programme description is published when approved." />
         </ReadMore>
       </Section>
+
+      {films ? (
+        <FilmSection title="Watch: the programme explained" lede={films.versions ? "Choose Lao or English subtitles." : undefined} {...films} />
+      ) : null}
 
       <Section id="who" eyebrow="Who it is for" title="Is this the right starting point?">
         <Prose text={programme.whoFor} />

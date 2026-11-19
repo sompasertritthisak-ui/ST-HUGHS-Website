@@ -18,6 +18,7 @@ const STATIC_PAGES: SearchDoc[] = [
   { kind: "page", title: "Destinations", href: "/destinations", summary: "Countries SHV pathways lead to.", keywords: "countries study abroad uk australia thailand france" },
   { kind: "page", title: "Student life", href: "/student-life", summary: "Learning, community and campus life.", keywords: "clubs activities events community life" },
   { kind: "page", title: "Campus", href: "/campus", summary: "Our classrooms and facilities in Vientiane.", keywords: "campus facilities location classrooms library visit address map" },
+  { kind: "page", title: "Films", href: "/films", summary: "Campus tour, a day at SHV, our teachers and university visits on film.", keywords: "video videos film films watch tour teacher orientation" },
   { kind: "page", title: "Student stories", href: "/student-stories", summary: "Hear from our students and alumni.", keywords: "alumni testimonials graduates stories reviews video" },
   { kind: "page", title: "News", href: "/news", summary: "Announcements and insights.", keywords: "news updates announcements blog" },
   { kind: "page", title: "Frequently asked questions", href: "/faqs", summary: "Quick answers about admissions, fees and study.", keywords: "faq faqs questions help answers" },

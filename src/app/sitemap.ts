@@ -15,6 +15,7 @@ const STATIC: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/destinations", priority: 0.8, changeFrequency: "weekly" },
   { path: "/student-life", priority: 0.6, changeFrequency: "monthly" },
   { path: "/campus", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/films", priority: 0.5, changeFrequency: "monthly" },
   { path: "/careers", priority: 0.6, changeFrequency: "monthly" },
   { path: "/admissions", priority: 0.9, changeFrequency: "monthly" },
   { path: "/international-students", priority: 0.7, changeFrequency: "monthly" },
