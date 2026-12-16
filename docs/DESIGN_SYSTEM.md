@@ -82,25 +82,26 @@ job enquiries into the same CMS enquiry queue (audience OTHER, source `work-with
 All tokens are CSS custom properties in `src/app/globals.css` and exposed to Tailwind v4 via
 `@theme`. Components must use semantic tokens, never raw hex.
 
-### Colour — SHV brand guideline: deep blue · red · white
-Sampled from the official logo files in `public/brand/` (wordmark blue #103090, mark gradient to #141858,
-rule red #CC1814).
+### Colour — St Hugh's Visual Identity Guidelines (Oct 2026)
+From the guideline (Canva "St Hugh's Visual Identity Guidelines", files in pCloud): Vivid Blue #0B379E, Dark Blue
+#191F60, White #FEFEFE, Vivid Red #CE0E04; primary gradient #191F60 → #0B379E. Logo: the "SH" lockup (July 2026),
+in `public/brand/` as `shv-lockup.png` (blue on white), `shv-lockup-white.png` and `shv-mark.png`.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--color-midnight` | `#0B1350` | deepest ground (public site) |
-| `--color-obsidian` | `#101A5E` | raised surfaces |
-| `--color-navy` | `#142478` | cards, panels (logo mark) |
-| `--color-navy-2` | `#1B3499` | hover surfaces |
-| `--color-blue` | `#103090` | primary brand blue: links and focus on white, wordmark |
-| `--color-brand` | `#CF1B18` | brand red: the route line, nodes, primary CTA fill |
-| `--color-brand-deep` | `#A3120F` | red on white (≥ 4.5:1) |
+| `--color-midnight` | `#191F60` | Dark Blue: deepest ground (public site) |
+| `--color-obsidian` | `#1C246C` | raised surfaces |
+| `--color-navy` | `#142C86` | cards, panels (logo mark) |
+| `--color-navy-2` | `#1A3BA8` | hover surfaces |
+| `--color-blue` | `#0B379E` | Vivid Blue: links and focus on white, wordmark |
+| `--color-brand` | `#CE0E04` | Vivid Red: the route line, nodes, primary CTA fill |
+| `--color-brand-deep` | `#A80B03` | red on white (≥ 4.5:1) |
 | `--color-brand-soft` | `#FF8E8B` | red-tinted text on deep blue (≥ 6:1) |
 | `--color-ivory` | `#FFFFFF` | white: primary text on blue, light page ground |
 | `--color-ivory-2` | `#EEF2FA` | cool off-white |
 | `--color-platinum` | `#C7D1EC` | secondary text on blue |
 | `--color-slate` | `#7D8AAE` | tertiary text |
-| `--color-ink` | `#0B1350` | text on white |
+| `--color-ink` | `#191F60` | text on white |
 | `--color-success` / `warning` / `danger` | `#2F9E6B` / `#D08A1F` / `#D64545` | status |
 
 Semantic aliases: `--bg`, `--bg-raised`, `--fg`, `--fg-muted`, `--line`, `--line-strong`, `--ring`,
@@ -114,10 +115,10 @@ Red text on blue is always `brand-soft` (#FF8A85); true red on blue is reserved 
 ### Type
 | Role | Family | Notes |
 |---|---|---|
-| Display | Cormorant Garamond 600 (400–700 loaded) + italic | ≥ 40px only. Tight tracking `-0.01em`, line-height 0.95–1.05. Headings are set bold on purpose |
-| Sans | Plus Jakarta Sans (variable) | body 16–18px, line-height 1.6; UI 14–15px; menu items 600 |
-| Labels | Plus Jakarta Sans 600–700 (the `font-mono` class now maps here; staff found the typewriter face blocky) | eyebrows, route codes, durations, statuses; uppercase, tracking `0.12–0.14em`, minimum 11px |
-| Lao | Noto Sans Lao Looped (text), Noto Serif Lao (beside display headings) | loaded only when Lao text appears; never preloaded |
+| Display | Montserrat 700 (500–800 loaded) + italic — the guideline's headline face | headings and key messages. Tracking `-0.025em`, line-height ~1.04; the hero uses 800, uppercase |
+| Sans | Jost (variable) — web stand-in for the guideline's Futura, which is not licensed for the web | body 16–18px, line-height 1.6; UI 14–15px; menu items 600 |
+| Labels | Jost 600–700 (the `font-mono` class now maps here; staff found the typewriter face blocky) | eyebrows, route codes, durations, statuses; uppercase, tracking `0.12–0.14em`, minimum 11px |
+| Lao | Noto Sans Lao Looped (text and headings; the guideline's Boonhome has no web font) | loaded only when Lao text appears; never preloaded |
 | Code | system monospace (`--font-code`) | `<code>` only (CMS keys, ids, UTM values) |
 
 Scale (rem): 0.75, 0.875, 1, 1.125, 1.25, 1.5, 2, 2.5, 3.25, 4.25, 5.5, clamp() for display.

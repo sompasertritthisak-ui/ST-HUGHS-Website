@@ -55,7 +55,7 @@ export function Sidebar({ groups, user }: { groups: NavGroup[]; user?: { name: s
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(120%_80%_at_50%_0%,rgb(27_52_153/0.55)_0%,transparent_70%)]" />
         <div className="relative flex h-[76px] items-center justify-between border-b border-white/10 px-5">
           <Link href="/admin" className="notranslate inline-flex items-center" translate="no" aria-label="St Hugh's College Vientiane CMS — dashboard">
-            <Image src="/brand/shv-lockup-white.png" alt="St Hugh's College Vientiane" width={1600} height={405} className="h-9 w-auto" sizes="160px" priority />
+            <Image src="/brand/shv-lockup-white.png" alt="St Hugh's College Vientiane" width={1600} height={400} className="h-9 w-auto" sizes="160px" priority />
           </Link>
           <span className="rounded-full border border-white/20 px-2 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.18em] text-white/70">CMS</span>
         </div>

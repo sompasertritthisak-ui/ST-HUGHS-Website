@@ -62,7 +62,7 @@ export function VideoTestimonial({
           "absolute flex items-center justify-center rounded-full transition-transform duration-[var(--dur)] ease-[var(--ease-out)] group-hover:scale-110",
           // Large frames: play button centred. Small frames: top-right, clear of the title block.
           size === "lg" ? "right-4 top-4 size-12 lg:right-auto lg:left-1/2 lg:top-1/2 lg:size-20 lg:-translate-x-1/2 lg:-translate-y-1/2" : "right-4 top-4 size-12",
-          comingSoon ? "border border-white/50 bg-white/10 text-white backdrop-blur-sm" : "bg-brand text-white shadow-[0_12px_40px_-8px_rgb(207_27_24/0.7)]",
+          comingSoon ? "border border-white/50 bg-white/10 text-white backdrop-blur-sm" : "bg-brand text-white shadow-[0_12px_40px_-8px_rgb(206_4_4/0.7)]",
         )}
       >
         {video?.kind === "link" ? <ArrowUpRight className={size === "lg" ? "size-5 lg:size-8" : "size-5"} /> : <Play className={cn("translate-x-0.5 fill-current", size === "lg" ? "size-5 lg:size-8" : "size-5")} />}

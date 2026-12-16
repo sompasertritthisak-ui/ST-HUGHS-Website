@@ -46,7 +46,7 @@ export function Hero({
       <link rel="preload" as="image" href="/textures/earth/earth_normal_2048.jpg" />
       <HeroMotion />
       {/* Soft blue atmosphere behind the globe so the white field has depth without a dark ground */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-[-10vw] z-0 hidden w-[70vw] bg-[radial-gradient(ellipse_at_center,rgb(16_48_144/0.14)_0%,rgb(16_48_144/0.05)_38%,transparent_62%)] lg:block" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-[-10vw] z-0 hidden w-[70vw] bg-[radial-gradient(ellipse_at_center,rgb(11_55_158/0.14)_0%,rgb(11_55_158/0.05)_38%,transparent_62%)] lg:block" />
       {/* Globe — the visual centre: ~60vw, right-anchored, vertically centred, bleeding ~8vw past the edge.
           Interactive (drag / click) wherever the copy column does not sit above it. */}
       <div data-hero-globe className="absolute inset-y-0 right-[-8vw] z-[1] hidden w-[min(60vw,calc(100dvh-72px))] items-center lg:flex" aria-hidden>
@@ -81,7 +81,7 @@ export function Hero({
         {/* Small and medium screens: the Earth comes first, so it is in view before any scrolling */}
         <div className="order-first col-span-12 -mt-4 lg:hidden" aria-hidden>
           <div className="relative mx-auto w-full max-w-[min(72vw,360px)] md:max-w-[440px]">
-            <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(16_48_144/0.14)_0%,rgb(16_48_144/0.05)_40%,transparent_64%)]" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(11_55_158/0.14)_0%,rgb(11_55_158/0.05)_40%,transparent_64%)]" />
             <GlobeStage destinations={destinations} className="aspect-square w-full" tone="light" media="(max-width: 1023.98px)" />
           </div>
         </div>

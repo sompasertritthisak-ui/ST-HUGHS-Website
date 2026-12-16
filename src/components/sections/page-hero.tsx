@@ -37,7 +37,7 @@ export function PageHero({
 }) {
   // Long titles (programme names) step down a size so they never run to five lines on a phone.
   const long = typeof title === "string" && title.length > 38;
-  const headingClass = cn("font-display leading-[0.98] text-fg text-balance", long ? "text-[clamp(2.25rem,5.6vw,4.5rem)]" : "text-[clamp(2.75rem,7vw,5.75rem)]");
+  const headingClass = cn("font-display leading-[0.98] text-fg text-balance", long ? "text-[clamp(1.875rem,5.6vw,4.5rem)]" : "text-[clamp(2.25rem,7vw,5.75rem)]");
   return (
     <section className={cn("container-x pb-12 pt-16 md:pt-24", className)}>
       <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
@@ -56,7 +56,7 @@ export function PageHero({
       {media ? (
         <div className="theme-dark relative mt-12 aspect-[16/9] overflow-hidden rounded-[var(--radius-lg)] bg-bg md:aspect-[21/9]">
           {pan ? <PanImage src={media.poster} /> : <BackdropVideo media={media} />}
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(11_19_80/0.55)_0%,transparent_50%)]" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(25_31_96/0.55)_0%,transparent_50%)]" />
           <div aria-hidden className="grain absolute inset-0" />
           <span aria-hidden className="absolute bottom-5 left-5 h-[3px] w-16 bg-route" />
         </div>

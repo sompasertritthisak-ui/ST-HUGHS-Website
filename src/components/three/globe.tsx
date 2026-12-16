@@ -25,9 +25,9 @@ import { ORIGIN, angularDistance, latLngToXYZ, type GlobeDestination } from "./g
 export type GlobeTier = "high" | "low";
 
 const PALETTE = {
-  midnight: "#0B1350",
-  navy: "#142478",
-  brand: "#CF1B18",
+  midnight: "#191f60",
+  navy: "#142c86",
+  brand: "#ce0e04",
   brandSoft: "#FF8E8B",
   platinum: "#C7D1EC",
   white: "#FFFFFF",
@@ -44,11 +44,11 @@ export type GlobeTone = "dark" | "light";
 const TONES = {
   dark: {
     glow: PALETTE.haze, glowAdditive: true, node: PALETTE.brandSoft, nodeMuted: PALETTE.platinum, packet: PALETTE.brandSoft, ambient: 0.6, sun: 3.2,
-    chip: "border-white/25 bg-[#0B1350]/70 text-white/85", chipHover: "border-[#FF8A85] bg-[#0B1350]/90 text-white", code: "text-[#FF8A85]", origin: "text-white", originAccent: "text-[#FF8A85]",
+    chip: "border-white/25 bg-[#191f60]/70 text-white/85", chipHover: "border-[#FF8A85] bg-[#191f60]/90 text-white", code: "text-[#FF8A85]", origin: "text-white", originAccent: "text-[#FF8A85]",
   },
   light: {
     glow: "#6E8FFF", glowAdditive: false, node: PALETTE.brand, nodeMuted: "#7D8AAE", packet: PALETTE.brand, ambient: 1.0, sun: 3.4,
-    chip: "border-[#103090]/20 bg-white/90 text-[#0B1350] shadow-sm", chipHover: "border-[#103090] bg-[#103090] text-white shadow-md", code: "text-[#A3120F]", origin: "text-[#0B1350]", originAccent: "text-[#A3120F]",
+    chip: "border-[#0b379e]/20 bg-white/90 text-[#191f60] shadow-sm", chipHover: "border-[#0b379e] bg-[#0b379e] text-white shadow-md", code: "text-[#a80b03]", origin: "text-[#191f60]", originAccent: "text-[#a80b03]",
   },
 } as const;
 type Tone = (typeof TONES)[GlobeTone];

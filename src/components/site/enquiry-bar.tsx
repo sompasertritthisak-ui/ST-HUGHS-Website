@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * The one enquiry entry that is always within thumb's reach on phones: a slim bar at the bottom
- * with the consultation link and, when the college has set a WhatsApp number in the CMS, a
- * WhatsApp button (phone call otherwise). Hidden on the consultation and enquiry pages themselves,
+ * with the main action, Book a tour, and, when the college has set a WhatsApp number in the CMS, a
+ * WhatsApp button to reach an advisor (phone call otherwise). Hidden on the consultation and enquiry pages themselves,
  * in the CMS, and once the footer (which repeats the links) is on screen.
  */
 export function EnquiryBar({ phone, whatsapp }: { phone: string | null; whatsapp: string | null }) {
@@ -28,7 +28,7 @@ export function EnquiryBar({ phone, whatsapp }: { phone: string | null; whatsapp
     ? { href: `https://wa.me/${digits}?text=${encodeURIComponent("Hello St Hugh's College, I would like to ask about studying with you.")}`, label: "WhatsApp", Icon: MessageCircle, external: true }
     : phone
       ? { href: `tel:${phone.replace(/\s+/g, "")}`, label: "Call", Icon: Phone, external: false }
-      : null;
+      : { href: "/consultation", label: "Advisor", Icon: MessageCircle, external: false };
   return (
     <div
       className={cn(
@@ -39,8 +39,8 @@ export function EnquiryBar({ phone, whatsapp }: { phone: string | null; whatsapp
       aria-label="Quick enquiry"
     >
       <div className="mx-auto flex max-w-md gap-3">
-        <Link href="/consultation" className="flex h-12 flex-1 items-center justify-center rounded-[var(--radius-sm)] bg-brand text-[0.9375rem] font-semibold text-white">
-          Talk to an advisor
+        <Link href="/enquire?type=visit" className="flex h-12 flex-1 items-center justify-center rounded-[var(--radius-sm)] bg-brand text-[0.9375rem] font-semibold text-white">
+          Book a tour
         </Link>
         {secondary ? (
           <a

@@ -75,7 +75,7 @@ function sheetXml(columns: XlsxColumn[], rows: XlsxCell[][], timeZone: string): 
   );
 }
 
-// Brand colours are written as literals (blue FF103090, red FFCF1B18, pale band FFF5F7FC): the production minifier
+// Brand colours are written as literals (blue FF0B379E, red FFCE0E04, pale band FFF5F7FC): the production minifier
 // mis-folds `${constant}` inside this module-level string and drops the text after it, corrupting styles.xml.
 const STYLES =
   `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
@@ -84,10 +84,10 @@ const STYLES =
   `<fonts count="2"><font><sz val="11"/><color rgb="FF0B1350"/><name val="Calibri"/><family val="2"/></font>` +
   `<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font></fonts>` +
   `<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>` +
-  `<fill><patternFill patternType="solid"><fgColor rgb="FF103090"/><bgColor indexed="64"/></patternFill></fill>` +
+  `<fill><patternFill patternType="solid"><fgColor rgb="FF0B379E"/><bgColor indexed="64"/></patternFill></fill>` +
   `<fill><patternFill patternType="solid"><fgColor rgb="FFF5F7FC"/><bgColor indexed="64"/></patternFill></fill></fills>` +
   `<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>` +
-  `<border><left/><right/><top/><bottom style="medium"><color rgb="FFCF1B18"/></bottom><diagonal/></border></borders>` +
+  `<border><left/><right/><top/><bottom style="medium"><color rgb="FFCE0E04"/></bottom><diagonal/></border></borders>` +
   `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +
   `<cellXfs count="10">` +
   `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>` +

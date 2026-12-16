@@ -16,7 +16,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <section className="theme-dark relative hidden overflow-hidden bg-midnight text-fg lg:flex lg:flex-col lg:justify-between lg:p-12" aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/media/cinematic/poster-origin.jpg" alt="" className="absolute inset-0 size-full object-cover opacity-70" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(11_19_80/0.95)_0%,rgb(11_19_80/0.55)_50%,rgb(11_19_80/0.35)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(25_31_96/0.95)_0%,rgb(25_31_96/0.55)_50%,rgb(25_31_96/0.35)_100%)]" />
         <div className="grain absolute inset-0" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/shv-lockup-white.png" alt="St Hugh's College Vientiane" width={220} height={56} className="relative block" style={{ width: 220, height: "auto" }} />
@@ -42,7 +42,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               Password changed. Sign in with your new password. Every device that was signed in has been signed out.
             </p>
           ) : null}
-          <div className="rounded-[var(--radius-lg)] border border-line bg-bg-raised p-6 shadow-[0_1px_2px_rgb(11_19_80/0.04),0_24px_48px_-28px_rgb(11_19_80/0.35)]">
+          <div className="rounded-[var(--radius-lg)] border border-line bg-bg-raised p-6 shadow-[0_1px_2px_rgb(25_31_96/0.04),0_24px_48px_-28px_rgb(25_31_96/0.35)]">
             <span aria-hidden className="mb-5 block h-[3px] w-10 bg-route" />
             <LoginForm />
           </div>

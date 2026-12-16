@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 const STATUS_TONE: Record<string, string> = {
   DRAFT: "bg-[#EEF1F7] text-[#3A4675]",
   IN_REVIEW: "bg-[#FFF3DC] text-[#8A5A00]",
-  APPROVED: "bg-[#E6ECFB] text-[#103090]",
+  APPROVED: "bg-[#E6ECFB] text-[#0b379e]",
   PUBLISHED: "bg-[#E3F4EB] text-[#1E7A4F]",
   ARCHIVED: "bg-[#F2F2F4] text-[#6B7390]",
 };
@@ -66,7 +66,7 @@ function Stat({ label, value, hint, tone = "ink", href }: { label: string; value
       <p className="mt-2 text-sm text-fg-muted">{hint}</p>
     </>
   );
-  const cls = "block rounded-[var(--radius-lg)] border border-line/80 bg-bg-raised p-5 shadow-[0_1px_2px_rgb(11_19_80/0.04),0_12px_32px_-20px_rgb(11_19_80/0.25)] transition-[transform,box-shadow] duration-[var(--dur)] hover:-translate-y-0.5";
+  const cls = "block rounded-[var(--radius-lg)] border border-line/80 bg-bg-raised p-5 shadow-[0_1px_2px_rgb(25_31_96/0.04),0_12px_32px_-20px_rgb(25_31_96/0.25)] transition-[transform,box-shadow] duration-[var(--dur)] hover:-translate-y-0.5";
   return href ? (
     <Link href={href} className={cls}>
       {inner}
@@ -97,7 +97,7 @@ export default async function DashboardPage() {
   return (
     <>
       {/* Welcome band */}
-      <section className="theme-dark relative mb-8 overflow-hidden rounded-[var(--radius-lg)] bg-midnight px-6 py-7 text-fg shadow-[0_24px_48px_-28px_rgb(11_19_80/0.6)] sm:px-8">
+      <section className="theme-dark relative mb-8 overflow-hidden rounded-[var(--radius-lg)] bg-midnight px-6 py-7 text-fg shadow-[0_24px_48px_-28px_rgb(25_31_96/0.6)] sm:px-8">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_120%_at_100%_0%,rgb(27_52_153/0.7)_0%,transparent_60%)]" />
         <div aria-hidden className="pointer-events-none absolute -right-16 -top-24 size-[22rem] rounded-full border border-white/10" />
         <div aria-hidden className="pointer-events-none absolute -right-4 -top-12 size-[22rem] rounded-full border border-white/10" />

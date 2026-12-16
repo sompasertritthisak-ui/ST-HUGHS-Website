@@ -42,9 +42,9 @@ export function Plate({
         ) : (
           // No approved photograph yet: a branded panel (deep blue, the red route line, the white lockup)
           // that reads as intentional, with a quiet "photo coming soon" note. Never a stock or AI person.
-          <div className="absolute inset-0 flex flex-col justify-between bg-[linear-gradient(135deg,#0b1350_0%,#142478_100%)] p-4 sm:p-5">
+          <div className="absolute inset-0 flex flex-col justify-between bg-[linear-gradient(135deg,#191f60_0%,#142c86_100%)] p-4 sm:p-5">
             <svg aria-hidden className="absolute inset-0 h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="none">
-              <path d="M -10 260 Q 200 40 410 120" fill="none" stroke="#cf1b18" strokeWidth="1.5" strokeOpacity="0.85" vectorEffect="non-scaling-stroke" />
+              <path d="M -10 260 Q 200 40 410 120" fill="none" stroke="#ce0e04" strokeWidth="1.5" strokeOpacity="0.85" vectorEffect="non-scaling-stroke" />
             </svg>
             <span aria-hidden className="relative flex justify-end">
               {/* eslint-disable-next-line @next/next/no-img-element -- tiny static brand asset */}

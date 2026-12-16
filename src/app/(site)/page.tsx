@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, parseStringArray } from "@/lib/utils";
+import { getContactSettings, getMessagingSettings, getProgrammes } from "@/lib/content";
+import { getInstitutionSettings } from "@/components/sections/home/data";
+import { parseCostRows } from "@/components/programme/cost-at-a-glance";
+import { StudentHero } from "@/components/sections/home/student-hero";
+import { ProgrammeFinder, type FinderProgramme } from "@/components/sections/home/programme-finder";
+import { StudentReel } from "@/components/sections/home/student-reel";
+import { HowToJoin } from "@/components/sections/home/how-to-join";
 import { FinalCta } from "@/components/sections/final-cta";
-import { Hero, LoadingSequence, RouteJourney, WhyStHughs } from "@/components/sections/home";
-import { getHomeData, toGlobeDestinations } from "@/components/sections/home/data";
-import { PartnerStrip } from "@/components/sections/home/partner-strip";
-import { ProgrammesAtAGlance } from "@/components/sections/home/programmes-at-a-glance";
-import { ChooseYourRoute } from "@/components/sections/home/choose-your-route";
-import { Scholarships } from "@/components/sections/scholarships";
-import { LifeMosaic } from "@/components/sections/home/life-mosaic";
-import { WorkWithUs } from "@/components/sections/home/work-with-us";
 import { SectionSpine } from "@/components/site/section-spine";
-import { CinematicScene } from "@/components/cinematic/cinematic-scene";
-import { CINEMATIC } from "@/components/cinematic/media";
-import { RouteRibbon } from "@/components/three/route-ribbon";
-import { AmbientToggle } from "@/components/site/ambient-toggle";
-import { AlumniVoices } from "@/components/sections/alumni-voices";
 
 const TITLE = "St Hugh's College Vientiane — International university pathways from Laos";
 const DESCRIPTION =
@@ -27,43 +21,61 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/", type: "website" },
 };
 
-/** The acts of the homepage, in order, for the wayfinding spine. Ids are the act headings. */
+/** The five acts of the homepage, in order, for the wayfinding spine. Ids are the act headings. */
 const SPINE = [
-  { id: "hero-title", label: "Origin" },
-  { id: "journey-title", label: "Your pathway" },
+  { id: "hero-title", label: "Our students" },
   { id: "programmes-title", label: "Programmes" },
-  { id: "routes-title", label: "Study routes" },
-  { id: "scholarships-title", label: "Scholarships" },
-  { id: "life-title", label: "Life at SHV" },
-  { id: "alumni-title", label: "Alumni" },
-  { id: "why-title", label: "Why St Hugh's" },
-  { id: "work-title", label: "Work with us" },
-  { id: "final-cta", label: "Start here" },
+  { id: "life-title", label: "Student life" },
+  { id: "join-title", label: "How to join" },
+  { id: "final-cta", label: "Visit us" },
 ];
 
+/** First part of a label: the homepage shows the short form, the programme page the rest. */
+const short = (v?: string | null) => v?.split(/[(;:—]/)[0].trim() || null;
+
+/** "St Hugh's College Vientiane (Year 1) · Assumption University, Bangkok (Years 2–4)" → "Vientiane (Year 1) · Bangkok (Years 2–4)". */
+function places(location: string) {
+  return location
+    .split(/\s+·\s+/)
+    .map((part) => {
+      const m = part.match(/^(.*?)(?:\s*\(([^)]*)\))?$/);
+      const names = (m?.[1] ?? part).replace(/St Hugh['’]s College Vientiane/, "Vientiane").split(/[,—]/).map((s) => s.trim()).filter(Boolean);
+      const place = names.includes("Vientiane") ? "Vientiane" : names.at(-1) ?? part;
+      const when = m?.[2]?.split(",")[0].trim();
+      return when ? `${place} (${when})` : place;
+    })
+    .join(" · ");
+}
+
+function firstCost(costRowsJson: string) {
+  const row = parseCostRows(parseStringArray(costRowsJson))[0];
+  return row ? `${row.tuition} ${row.period.toLowerCase().startsWith("each") ? "each level" : `for ${row.period.toLowerCase()}`}` : null;
+}
+
 /**
- * The homepage is deliberately short. It is written for someone who has never heard of
- * St Hugh's and answers only the crucial questions; everything else is one click away on its
- * own page. White is the ground; deep blue appears only where the cinema needs it (the hero with
- * the globe, the three chapter openers, the closing scene) and red is the stroke.
+ * The homepage, in five acts and nothing more (Dec 2026 brief: "instructive, very user friendly, not too much
+ * information at the front"). Students first, then one question that leads to a programme, then the students
+ * again, then three steps to join, then the invitation to visit. Book a tour is always the main action; Talk to an
+ * advisor the second. Everything else lives on its own page.
  *
- *  1. Hero              Who and where is this?            (the globe) + partner logos
- *  2. Your pathway      Start in Laos. Go beyond borders. (NCUK abroad | BBA in Laos, side by side, 3 stages each)
- *  3. Chapter 1 → Programmes at a glance   BBA + NCUK flagships, every other option, short courses
- *  4. Chapter 2 → Choose your route         five routes with partner logos (→ programme pages)
- *  5. Scholarships      Go further, for less              (sourced figures → /scholarships)
- *  6. Chapter 3 → Life at SHV    Is it a real place?       (→ /student-life, /campus)
- *  7. Alumni voices     Did it work for people like me?
- *  8. Why St Hugh's     Can I trust it?
- *  9. Work with us · 10. Start here
- *
- * Moved to their own pages: the timeline (/about), the pathway tool (/pathway-explorer), outcomes
- * (/careers), student stories (/student-stories), news (/news), campus walk (/campus).
+ *  1. Students    StudentHero     a 3D fan of real students; the main photo fills the screen on scroll
+ *  2. Programmes  ProgrammeFinder "Where do you want to graduate?" → the programmes that fit
+ *  3. Life        StudentReel     moments and films, moving sideways as you scroll
+ *  4. Join        HowToJoin       Book a tour → Talk to an advisor → Start, with the partners behind it
+ *  5. Visit       FinalCta        the closing invitation
  */
 export default async function HomePage() {
-  const data = await getHomeData();
-  const globeDestinations = toGlobeDestinations(data.destinations);
-  const { contact, messaging, institution } = data;
+  const [messaging, contact, institution, programmes] = await Promise.all([getMessagingSettings(), getContactSettings(), getInstitutionSettings(), getProgrammes()]);
+
+  const finder: FinderProgramme[] = programmes.map((p) => ({
+    slug: p.slug,
+    name: p.title,
+    awardingBody: p.awardingBody ?? "St Hugh's College Vientiane",
+    duration: short(p.durationLabel),
+    where: places(p.studyLocation),
+    cost: firstCost(p.costRowsJson),
+    summary: p.summary.match(/^.*?[.!?](\s|$)/)?.[0]?.trim() ?? p.summary,
+  }));
 
   const sameAs = Object.values(contact.social ?? {}).filter((v): v is string => typeof v === "string" && v.length > 0);
   const jsonLd = {
@@ -72,6 +84,7 @@ export default async function HomePage() {
     name: contact.institutionName,
     alternateName: contact.shortName,
     url: absoluteUrl("/"),
+    logo: absoluteUrl("/brand/shv-mark.png"),
     foundingDate: String(institution.established ?? 2023),
     description: DESCRIPTION,
     address: {
@@ -88,75 +101,12 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-
       <SectionSpine stops={SPINE} />
-      <AmbientToggle />
 
-      <LoadingSequence line1={messaging.heroLine1} line2={messaging.heroLine2} />
-
-      {/* 1 — Origin */}
-      <Hero messaging={messaging} destinations={globeDestinations} established={institution.established} />
-      <PartnerStrip
-        items={data.universities.map((u) => ({ slug: u.slug, name: u.slug === "ncuk-university-partners" ? "NCUK" : u.name, logo: u.logo?.url ?? null, country: u.destination?.country ?? null }))}
-      />
-
-      {/* 2 — How it works */}
-      <RouteJourney destinations={globeDestinations} counts={data.counts} />
-
-      {/* 3 — Programmes */}
-      <CinematicScene
-        id="chapter-programmes"
-        index={1}
-        total={3}
-        eyebrow="Our programmes"
-        title="Your journey starts here."
-        accent="Your future goes further."
-        body="Discover international education pathways that connect students in Laos with opportunities at universities around the world."
-        media={CINEMATIC.learning}
-        cta={{ href: "/programmes", label: "Explore our programmes" }}
-      />
-      <ProgrammesAtAGlance programmes={data.programmes} />
-
-      {/* 4 — Destinations */}
-      <CinematicScene
-        id="chapter-destinations"
-        index={2}
-        total={3}
-        eyebrow="Destinations"
-        title="Where the line"
-        accent="leads."
-        backdrop={<RouteRibbon destinations={globeDestinations} className="absolute inset-0" />}
-        cta={{ href: "/destinations", label: "Every destination" }}
-        align="center"
-      />
-      <ChooseYourRoute logos={data.universities.map((u) => ({ slug: u.slug, logo: u.logo?.url ?? null }))} />
-
-      {/* Scholarships — a dedicated, image-led band */}
-      <Scholarships />
-
-      {/* 5 — Life at SHV */}
-      <CinematicScene
-        id="chapter-campus"
-        index={3}
-        total={3}
-        eyebrow="A year in Vientiane"
-        title="A year at home,"
-        accent="lived fully."
-        media={CINEMATIC.campusLife}
-        cta={{ href: "/student-life", label: "Student life at SHV" }}
-      />
-      <LifeMosaic />
-
-      {/* 6 — Alumni voices */}
-      <AlumniVoices />
-
-      {/* 7 — Trust */}
-      <WhyStHughs institution={institution} limit={3} />
-
-      {/* 8 — Work with us */}
-      <WorkWithUs />
-
-      {/* 8 — Start here */}
+      <StudentHero messaging={messaging} established={institution.established} />
+      <ProgrammeFinder programmes={finder} />
+      <StudentReel />
+      <HowToJoin />
       <FinalCta />
     </>
   );

@@ -28,7 +28,7 @@ function Poster({ film, size }: { film: Film; size: "sm" | "md" | "lg" }) {
       <span
         aria-hidden
         className={cn(
-          "absolute flex items-center justify-center rounded-full bg-brand text-white shadow-[0_12px_40px_-8px_rgb(207_27_24/0.7)] transition-transform duration-[var(--dur)] ease-[var(--ease-out)] group-hover:scale-110 group-focus-visible:scale-110",
+          "absolute flex items-center justify-center rounded-full bg-brand text-white shadow-[0_12px_40px_-8px_rgb(206_4_4/0.7)] transition-transform duration-[var(--dur)] ease-[var(--ease-out)] group-hover:scale-110 group-focus-visible:scale-110",
           size === "lg" ? "left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 sm:size-20 lg:size-24" : size === "md" ? "left-1/2 top-1/2 size-14 -translate-x-1/2 -translate-y-1/2" : "right-4 top-4 size-11",
         )}
       >
@@ -140,7 +140,7 @@ export function FilmDialogButton({ film, label, className }: { film: Film; label
         onClick={() => setOpen(true)}
         className={cn("group inline-flex min-h-11 items-center gap-3 text-left text-[0.9375rem] font-semibold text-fg", className)}
       >
-        <span aria-hidden className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_10px_30px_-10px_rgb(207_27_24/0.8)] transition-transform duration-[var(--dur)] ease-[var(--ease-out)] group-hover:scale-110">
+        <span aria-hidden className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_10px_30px_-10px_rgb(206_4_4/0.8)] transition-transform duration-[var(--dur)] ease-[var(--ease-out)] group-hover:scale-110">
           <span className="absolute inset-0 animate-ping rounded-full bg-brand/30 [animation-duration:2.4s] motion-reduce:hidden" />
           <Play className="relative size-4 translate-x-px fill-current" />
         </span>

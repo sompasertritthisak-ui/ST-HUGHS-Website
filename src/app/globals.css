@@ -5,23 +5,25 @@
    Source of truth: docs/DESIGN_SYSTEM.md. Components use semantic tokens only.
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* Brand: St Hugh's College Vientiane — deep blue · red · white (from the official logo). */
+/* Brand: St Hugh's Visual Identity Guidelines (Oct 2026) — Vivid Blue #0B379E, Dark Blue #191F60, White #FEFEFE,
+   Vivid Red #CE0E04; primary gradient #191F60 → #0B379E. Suggested proportions 50% vivid blue · 25% dark blue ·
+   15% white · 10% red (print); on screen white stays the ground and the blues carry the weight. */
 :root {
   /* palette */
-  --color-midnight: #0b1350;   /* deepest ground — logo gradient dark end */
-  --color-obsidian: #101a5e;   /* raised surfaces */
-  --color-navy: #142478;       /* cards, panels — logo mark */
-  --color-navy-2: #1b3499;     /* hover surfaces */
-  --color-blue: #103090;       /* primary brand blue — wordmark */
-  --color-brand: #cf1b18;      /* brand red — the route line, marks, primary CTA */
-  --color-brand-deep: #a3120f; /* red on white (contrast safe) */
+  --color-midnight: #191f60;   /* Dark Blue — deepest ground, gradient dark end */
+  --color-obsidian: #1c246c;   /* raised surfaces */
+  --color-navy: #142c86;       /* cards, panels — logo mark */
+  --color-navy-2: #1a3ba8;     /* hover surfaces */
+  --color-blue: #0b379e;       /* Vivid Blue — primary brand blue */
+  --color-brand: #ce0e04;      /* Vivid Red — the route line, marks, primary CTA */
+  --color-brand-deep: #a80b03; /* red on white (contrast safe) */
   --color-brand-soft: #ff8a85; /* red-tinted text on deep blue (≥ 6:1) */
   --color-ivory: #ffffff;      /* white */
   --color-ivory-2: #eef2fa;    /* cool off-white */
   --color-platinum: #c7d1ec;   /* secondary text on deep blue */
   --color-slate: #7d8aae;      /* tertiary text */
-  --color-ink: #0b1350;        /* text on white */
-  --color-accent: #103090;     /* links / focus on white = brand blue */
+  --color-ink: #191f60;        /* text on white */
+  --color-accent: #0b379e;     /* links / focus on white = brand blue */
   --color-success: #2f9e6b;
   --color-warning: #d08a1f;
   --color-danger: #d64545;
@@ -32,10 +34,10 @@
   --bg-panel: #ffffff;
   --bg-hover: var(--color-ivory-2);
   --fg: var(--color-ink);
-  --fg-muted: #3a4675;
+  --fg-muted: #3b4478;
   --fg-subtle: var(--color-slate);
-  --line: rgb(11 19 80 / 0.12);
-  --line-strong: rgb(11 19 80 / 0.28);
+  --line: rgb(25 31 96 / 0.12);
+  --line-strong: rgb(25 31 96 / 0.28);
   --ring: var(--color-blue);
   --route: var(--color-brand);
   --on-brand: #ffffff;         /* text on a red fill */
@@ -87,10 +89,10 @@
   --bg-panel: #ffffff;
   --bg-hover: var(--color-ivory-2);
   --fg: var(--color-ink);
-  --fg-muted: #3a4675;
+  --fg-muted: #3b4478;
   --fg-subtle: var(--color-slate);
-  --line: rgb(11 19 80 / 0.12);
-  --line-strong: rgb(11 19 80 / 0.28);
+  --line: rgb(25 31 96 / 0.12);
+  --line-strong: rgb(25 31 96 / 0.28);
   --ring: var(--color-blue);
   --route: var(--color-brand);
   /* red text on white must be the deep variant to keep ≥ 4.5:1 */
@@ -100,12 +102,12 @@
 }
 
 /* Red surface — the flag's red band. White type, white route line, inverted (white) primary button.
-   White on #cf1b18 is 5.3:1; muted text stays ≥ 4.5:1. */
+   White on #ce0e04 is 5.7:1; muted text stays ≥ 4.5:1. */
 .theme-brand {
   /* literal red: --color-brand is re-pointed to white below, so it cannot be referenced here */
-  --bg: #cf1b18;
-  --bg-raised: #b91714;
-  --bg-panel: #b91714;
+  --bg: #ce0e04;
+  --bg-raised: #b40c03;
+  --bg-panel: #b40c03;
   --bg-hover: rgb(255 255 255 / 0.08);
   --fg: #ffffff;
   --fg-muted: rgb(255 255 255 / 0.9);
@@ -117,7 +119,7 @@
   --color-brand: #ffffff;
   --color-brand-deep: #ffe9e8;
   --color-brand-soft: #ffffff;
-  --on-brand: #a3120f;
+  --on-brand: #a80b03;
   color-scheme: dark;
 }
 
@@ -152,10 +154,10 @@
   --color-ring: var(--ring);
   --color-route: var(--route);
 
-  --font-display: var(--font-display), var(--font-lao-serif), "Cormorant Garamond", Georgia, "Noto Serif Lao", serif;
-  --font-sans: var(--font-sans), var(--font-lao), "Plus Jakarta Sans", system-ui, "Noto Sans Lao Looped", "Noto Sans Lao", "Lao Sangam MN", sans-serif;
+  --font-display: var(--font-display), var(--font-lao), "Montserrat", system-ui, "Noto Sans Lao Looped", sans-serif;
+  --font-sans: var(--font-sans), var(--font-lao), "Jost", "Futura", system-ui, "Noto Sans Lao Looped", "Noto Sans Lao", "Lao Sangam MN", sans-serif;
   /* Former monospace labels now use the text sans (staff found the typewriter face blocky). Real code keeps a code face. */
-  --font-mono: var(--font-sans), var(--font-lao), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-sans), var(--font-lao), "Jost", "Futura", system-ui, sans-serif;
   --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-sm: var(--radius-sm);
@@ -262,10 +264,10 @@ summary {
 }
 
 @utility font-display {
-  font-family: var(--font-display), var(--font-lao-serif), Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1;
+  font-family: var(--font-display), var(--font-lao), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
 }
 
 @utility eyebrow {
@@ -307,7 +309,7 @@ summary {
   display: block;
   width: 100%;
   height: 6px;
-  background: linear-gradient(to bottom, #cf1b18 0 34%, #103090 34% 66%, #cf1b18 66% 100%);
+  background: linear-gradient(to bottom, #ce0e04 0 34%, #0b379e 34% 66%, #ce0e04 66% 100%);
 }
 
 /* Film grain over large colour fields — reads as print, not screen. */
@@ -414,7 +416,7 @@ summary {
 .prose-shv h2,
 .prose-shv h3 {
   color: var(--fg);
-  font-family: var(--font-display), var(--font-lao-serif), Georgia, serif;
+  font-family: var(--font-display), var(--font-lao), system-ui, sans-serif;
   font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.1;
@@ -442,7 +444,7 @@ summary {
   border-left: 1px solid var(--route);
   padding-left: 1.25em;
   margin-block: 1.5em;
-  font-family: var(--font-display), var(--font-lao-serif), Georgia, serif;
+  font-family: var(--font-display), var(--font-lao), system-ui, sans-serif;
   font-size: 1.5rem;
   line-height: 1.3;
   color: var(--fg);
@@ -555,11 +557,102 @@ html[lang="lo"] :is(p, li, dd, dt, label, blockquote) {
 
 /* Emphasised call to action (scholarship eligibility): a soft ring that pulses outward. Off under reduced motion. */
 @keyframes shv-cta-glow {
-  0% { box-shadow: 0 0 0 0 rgb(207 27 24 / 0.55), 0 18px 40px -14px rgb(207 27 24 / 0.75); }
-  70% { box-shadow: 0 0 0 14px rgb(207 27 24 / 0), 0 18px 40px -14px rgb(207 27 24 / 0.75); }
-  100% { box-shadow: 0 0 0 0 rgb(207 27 24 / 0), 0 18px 40px -14px rgb(207 27 24 / 0.75); }
+  0% { box-shadow: 0 0 0 0 rgb(206 4 4 / 0.55), 0 18px 40px -14px rgb(206 4 4 / 0.75); }
+  70% { box-shadow: 0 0 0 14px rgb(206 4 4 / 0), 0 18px 40px -14px rgb(206 4 4 / 0.75); }
+  100% { box-shadow: 0 0 0 0 rgb(206 4 4 / 0), 0 18px 40px -14px rgb(206 4 4 / 0.75); }
 }
 .cta-glow { animation: shv-cta-glow 2.6s var(--ease-out) infinite; }
 @media (prefers-reduced-motion: reduce) {
   .cta-glow { animation: none; }
+}
+
+/* ───────────────────────────── homepage (Dec 2026) ───────────────────────────── */
+
+/* Student hero: the back cards live in one 3D space that turns a little towards the cursor. */
+.hero-fan {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+[data-hero-tilt] {
+  transform: rotateX(var(--fan-rx, 0deg)) rotateY(var(--fan-ry, 0deg));
+}
+.hero-3d,
+.hero-3d > * {
+  transform-style: preserve-3d;
+}
+.hero-float {
+  animation: hero-float 7s ease-in-out infinite;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.14) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 50%, black 10%, transparent 75%);
+}
+.hero-arc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-arc 2.4s var(--ease-out) 0.4s forwards;
+}
+@keyframes hero-arc {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Programme finder: the route from Vientiane draws itself whenever the goal changes. */
+.finder-route {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-arc 1.1s var(--ease-out) 0.1s forwards;
+}
+.finder-plane {
+  offset-rotate: auto;
+  animation: finder-plane 1.1s var(--ease-out) 0.1s both;
+}
+@keyframes finder-plane {
+  from { offset-distance: 0%; opacity: 0; }
+  20% { opacity: 1; }
+  to { offset-distance: 100%; opacity: 1; }
+}
+
+/* How to join: each step lights up when the drawn line reaches it. */
+.join-step .join-icon {
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+.join-step.is-reached .join-icon {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float,
+  .finder-plane {
+    animation: none;
+  }
+  .hero-arc,
+  .finder-route {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Closing photograph: settles from a slight zoom as it enters (scroll-driven where the browser supports it). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .final-photo {
+      animation: final-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+@keyframes final-settle {
+  from { transform: scale(1.18) translateY(-3%); }
+  to { transform: scale(1.02) translateY(0); }
 }

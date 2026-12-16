@@ -15,7 +15,7 @@ export function Logo({ className, compact = false, tone = "light", priority = fa
       {compact ? (
         <Image src={src} alt="St Hugh's College Vientiane" width={40} height={40} priority={priority} className="size-10 rounded-[3px]" />
       ) : (
-        <Image src={src} alt="St Hugh's College Vientiane" width={1600} height={405} priority={priority} className="h-9 w-auto md:h-10" sizes="180px" />
+        <Image src={src} alt="St Hugh's College Vientiane" width={1600} height={400} priority={priority} className="h-9 w-auto md:h-10" sizes="180px" />
       )}
     </Link>
   );

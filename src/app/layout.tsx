@@ -1,37 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Noto_Sans_Lao_Looped, Noto_Serif_Lao, Plus_Jakarta_Sans } from "next/font/google";
+import { Jost, Montserrat, Noto_Sans_Lao_Looped } from "next/font/google";
 import "./globals.css";
 import { DeployGuard } from "@/components/site/deploy-guard";
 
-/* Typography
- * Display: Cormorant Garamond (headings). Text and labels: Plus Jakarta Sans, a clean modern sans that replaced
- * IBM Plex Sans/Mono after staff feedback that the labels read as blocky.
- * Lao: Noto Sans Lao Looped (the looped letterforms Lao readers learn, most legible for body text) and Noto Serif Lao
- * beside the serif headings. Lao faces are not preloaded and carry a Lao-only unicode-range, so English visitors never
- * download them; they load the moment Lao text appears (e.g. after choosing ລາວ in the language menu). */
-const display = Cormorant_Garamond({
+/* Typography — St Hugh's Visual Identity Guidelines (Oct 2026)
+ * Headings and key messages: Montserrat Bold. Body text and subheadings: Futura in print; on the web Jost, the open
+ * geometric face drawn after Futura, stands in for it (Futura is not licensed for web use here).
+ * Lao: the guideline names Boonhome; it is not available as a web font, so Noto Sans Lao Looped (the looped letterforms
+ * Lao readers learn) carries Lao text and headings. Lao is not preloaded and carries a Lao-only unicode-range, so English
+ * visitors never download it. */
+const display = Montserrat({
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  weight: ["500", "600", "700", "800"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
-const sans = Plus_Jakarta_Sans({
+const sans = Jost({
   variable: "--font-sans",
-  subsets: ["latin", "latin-ext", "vietnamese"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
 const lao = Noto_Sans_Lao_Looped({
   variable: "--font-lao",
-  subsets: ["lao"],
-  display: "swap",
-  preload: false,
-});
-
-const laoSerif = Noto_Serif_Lao({
-  variable: "--font-lao-serif",
   subsets: ["lao"],
   display: "swap",
   preload: false,
@@ -61,7 +54,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${lao.variable} ${laoSerif.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${lao.variable}`}>
       <body className="min-h-dvh antialiased">
         {children}
         <DeployGuard />

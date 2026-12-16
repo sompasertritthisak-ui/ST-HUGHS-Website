@@ -15,9 +15,9 @@ import type { GlobeDestination } from "./geo";
  * Runs only while on screen; nothing renders without WebGL or under reduced motion.
  */
 
-const BRAND = "#CF1B18";
+const BRAND = "#ce0e04";
 const SOFT = "#FF8A85";
-const SPACE = "#0B1350";
+const SPACE = "#191f60";
 
 const TEX = {
   day: "/textures/earth/earth_atmos_2048.jpg",
@@ -137,7 +137,7 @@ function World({ center, radius, destinations, spin }: { center: THREE.Vector3; 
             >
               <Link
                 href={`/destinations/${dst.slug}`}
-                className="block whitespace-nowrap rounded-full border border-white/25 bg-[#0B1350]/75 px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:border-[#FF8A85] hover:bg-[#CF1B18]"
+                className="block whitespace-nowrap rounded-full border border-white/25 bg-[#191f60]/75 px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:border-[#FF8A85] hover:bg-[#ce0e04]"
               >
                 <span translate="no" className="mr-2 text-[#FF8A85]">{dst.isoCode}</span>
                 {dst.country}

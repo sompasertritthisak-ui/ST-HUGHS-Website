@@ -88,7 +88,7 @@ export default async function DestinationsPage() {
         aside={
           <>
             <div className="relative mx-auto mb-6 w-full max-w-[460px]">
-              <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(16_48_144/0.14)_0%,rgb(16_48_144/0.05)_40%,transparent_64%)]" />
+              <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(11_55_158/0.14)_0%,rgb(11_55_158/0.05)_40%,transparent_64%)]" />
               <GlobeStage destinations={toGlobeDestinations(destinations)} className="aspect-square w-full" tone="light" />
             </div>
           <dl className="grid grid-cols-2 gap-6 border-t border-line pt-6 font-mono text-[0.6875rem] uppercase tracking-[0.14em]">

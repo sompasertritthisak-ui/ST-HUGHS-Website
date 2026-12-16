@@ -124,8 +124,8 @@ export function HeaderNav({ items, audience }: { items: NavItem[]; audience: Nav
               </div>
             )}
           </div>
-          <Button href="/consultation" size="sm">
-            Talk to an advisor
+          <Button href="/enquire?type=visit" size="sm">
+            Book a tour
           </Button>
         </div>
 
@@ -195,11 +195,11 @@ export function HeaderNav({ items, audience }: { items: NavItem[]; audience: Nav
           </div>
           <TranslateMenu variant="drawer" />
           <div className="mt-auto grid gap-3 pb-[env(safe-area-inset-bottom)]">
-            <Button href="/consultation" size="lg">
-              Talk to an advisor
+            <Button href="/enquire?type=visit" size="lg">
+              Book a tour
             </Button>
-            <Button href="/pathway-explorer" variant="secondary" size="lg">
-              Explore your pathway
+            <Button href="/consultation" variant="secondary" size="lg">
+              Talk to an advisor
             </Button>
           </div>
         </div>

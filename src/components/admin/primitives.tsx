@@ -59,7 +59,7 @@ export function ConfirmSubmit({ label, confirmLabel = "Yes, do it", description,
 
 export function Panel({ title, description, children, className, action, padded = true }: { title?: string; description?: string; children: ReactNode; className?: string; action?: ReactNode; padded?: boolean }) {
   return (
-    <section className={cn("rounded-[var(--radius-lg)] border border-line/80 bg-bg-raised shadow-[0_1px_2px_rgb(11_19_80/0.04),0_12px_32px_-20px_rgb(11_19_80/0.25)]", className)}>
+    <section className={cn("rounded-[var(--radius-lg)] border border-line/80 bg-bg-raised shadow-[0_1px_2px_rgb(25_31_96/0.04),0_12px_32px_-20px_rgb(25_31_96/0.25)]", className)}>
       {title ? (
         <header className="flex items-start justify-between gap-3 px-5 pb-3 pt-5">
           <div>
