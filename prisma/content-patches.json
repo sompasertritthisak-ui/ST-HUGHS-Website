@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-19-films-menu",
+  "version": "2026-12-16-bba-brochure",
   "replace": [
     {
       "old": "Bachelor's + Master's Pathway (1+3) with Assumption University — SIMBA",
@@ -400,6 +400,50 @@
     {
       "old": "partner campus: United Kingdom (London; Glasgow, University of Strathclyde), Vietnam (Ho Chi Minh City University of Technology), Italy (Rome, LUMSA), United States (New York, St. John's University), Hungary (Pécs), Morocco (Casablanca, ESCA Business School) or Brazil (Rio de Janeiro, PUCPR)",
       "new": "partner campus in the United Kingdom, Vietnam, Italy, the United States, Hungary, Morocco or Brazil ([see ESDES partner universities](https://www.esdes.fr/en/welcome/about-esdes/international-school/partner-universities/))"
+    },
+    {
+      "old": "5. **Real-world experience** — internship, venture residency and a 24-week bachelor internship",
+      "new": "5. **Real-world experience** — a real, paid internship every year and a 24-week bachelor internship"
+    },
+    {
+      "old": "foundations — management, economics, accounting, marketing. English. 6-week internship.",
+      "new": "foundations — management, marketing, accounting, economics and a first grounding in AI. English from your level. 8-week internship."
+    },
+    {
+      "old": "finance, law & tax, operations, strategy, AI. English. 8-week venture residency.",
+      "new": "innovation, finance, people management, digital marketing with AI, business data analysis. English to B1. 8-week internship."
+    },
+    {
+      "old": "Foundations: management, economics, accounting, marketing. English. 6-week internship.",
+      "new": "Foundations: management, marketing, accounting, economics and a first grounding in AI. English from your level. 8-week internship."
+    },
+    {
+      "old": "Finance, law & tax, operations, strategy, AI. English. 8-week venture residency.",
+      "new": "Innovation, finance, people management, digital marketing with AI, business data analysis. English to B1. 8-week internship."
+    },
+    {
+      "old": "Management, economics, accounting, marketing; English; 6-week internship",
+      "new": "Management, marketing, accounting, economics and a first grounding in AI; English; 8-week internship"
+    },
+    {
+      "old": "Finance, law & tax, operations, strategy, AI; English; 8-week venture residency",
+      "new": "Innovation, finance, people management, digital marketing with AI, business data analysis; English to B1; 8-week internship"
+    },
+    {
+      "old": "decide on evidence; venture residency; business plan",
+      "new": "decide on evidence; business plan"
+    },
+    {
+      "old": "For students: practical skills and international readiness.\n\n- **A recognised bachelor's degree**",
+      "new": "For students: practical skills and international readiness.\n\n- **Three years, three qualifications** — a St Hugh's Diploma after Year 1, an Associate degree after Year 2, then the bachelor's degree\n- **A recognised bachelor's degree**"
+    },
+    {
+      "old": "Total tuition: $15,750 over 3.5 years ($4,500 a year). BBA",
+      "new": "Total tuition: $15,750 over 3.5 years ($4,500 a year); an application fee and a registration fee are charged separately (ask an advisor for the amounts). BBA"
+    },
+    {
+      "old": "Tuition is **$15,750 over 3.5 years** ($4,500 a year). You can",
+      "new": "Tuition is **$15,750 over 3.5 years** ($4,500 a year), plus an application fee and a registration fee (ask an advisor for the amounts). You can"
     }
   ],
   "set": [

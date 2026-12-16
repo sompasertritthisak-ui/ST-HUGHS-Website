@@ -1085,12 +1085,13 @@ A modern business degree designed for Laos, ASEAN and international progression 
 2. **Entrepreneurship** — find real problems, test with real customers, decide on evidence
 3. **Generative AI** — two dedicated modules and an assessed AI task in every business subject
 4. **English** — four modules to B1, then B2 in Year 3
-5. **Real-world experience** — internship, venture residency and a 24-week bachelor internship
+5. **Real-world experience** — a real, paid internship every year and a 24-week bachelor internship
 
 ## The programme promise
 
 For parents: a recognised degree route. For students: practical skills and international readiness.
 
+- **Three years, three qualifications** — a St Hugh's Diploma after Year 1, an Associate degree after Year 2, then the bachelor's degree
 - **A recognised bachelor's degree** — every year is studied at St Hugh's; the degree is awarded through our academic collaboration with the National University of Laos
 - **Learn in Lao** — an international-style programme taught in Lao, suitable for Lao students and reducing language stress
 - **English to Master's readiness** — CEFR B2 target by graduation*, a foundation for employment and postgraduate study abroad
@@ -1099,8 +1100,8 @@ For parents: a recognised degree route. For students: practical skills and inter
 
 Clear progression — St Hugh's Diploma → St Hugh's Associate degree → bachelor's degree.
 
-- **Year 1 — Diploma:** foundations — management, economics, accounting, marketing. English. 6-week internship.
-- **Year 2 — Associate degree:** finance, law & tax, operations, strategy, AI. English. 8-week venture residency.
+- **Year 1 — Diploma:** foundations — management, marketing, accounting, economics and a first grounding in AI. English from your level. 8-week internship.
+- **Year 2 — Associate degree:** innovation, finance, people management, digital marketing with AI, business data analysis. English to B1. 8-week internship.
 - **Year 3 — Bachelor's top-up year** on the St Hugh's campus, with visiting university professors. English continues.
 - **6 months — 24-week internship & report defence:** real work, real evidence, final defence → Bachelor's degree.
 
@@ -1139,7 +1140,7 @@ SHV's brochure includes an **example** 2026–27 Year 1 academic calendar showin
 
 ## Fees
 
-Tuition is **$15,750 over 3.5 years** ($4,500 a year). You can pay in two halves: a deposit of half, and the other half later. BBA scholarships are currently closed.`,
+Tuition is **$15,750 over 3.5 years** ($4,500 a year), plus an application fee and a registration fee (ask an advisor for the amounts). You can pay in two halves: a deposit of half, and the other half later. BBA scholarships are currently closed.`,
       studyLocation: "St Hugh's College Vientiane — all three years on campus",
       whoFor: "Lao students who want a recognised business degree taught in Lao, close to home, with practical entrepreneurship, generative AI and English built in from zero.",
       durationLabel: "3.5 years: 3 years on the SHV campus + 24-week internship (2 + 1 + internship)",
@@ -1147,7 +1148,7 @@ Tuition is **$15,750 over 3.5 years** ($4,500 a year). You can pay in two halves
       intakesJson: JSON.stringify(["September, then every 6 weeks"]),
       entryRequirements: "Age 17 or over, with a Mor 7 (M.7) certificate.",
       costRowsJson: JSON.stringify(["Year 1 | St Hugh's · Vientiane | $4,500 | Not included | $4,500", "Year 2 | St Hugh's · Vientiane | $4,500 | Not included | $4,500", "Year 3 | St Hugh's · Vientiane | $4,500 | Not included | $4,500", "Final 6 months (internship) | St Hugh's · Vientiane | $2,250 | Not included | $2,250"]),
-      costNote: "Total tuition: $15,750 over 3.5 years ($4,500 a year). BBA scholarships are currently closed. You can pay in two halves: a deposit of half, and the other half later.",
+      costNote: "Total tuition: $15,750 over 3.5 years ($4,500 a year); an application fee and a registration fee are charged separately (ask an advisor for the amounts). BBA scholarships are currently closed. You can pay in two halves: a deposit of half, and the other half later.",
       subjectRoutesJson: JSON.stringify(["Entrepreneurship & Innovation", "Generative AI"]),
       englishRequirement: "No prior English required — entry at A0/A1. English runs through all three years: four modules to B1, then B2 in Year 3 (targets ~IELTS 3.5–4.0 → 4.0–4.5 → 5.0–5.5; indicative).",
       assessment: "Block teaching in 6-week blocks: weeks 1–4 intensive teaching, week 5 group projects / business lab / coaching, week 6 integration and evaluation (editing, exams, feedback). An assessed AI task in every business subject. Final 24-week internship with report defence.",
@@ -1168,12 +1169,12 @@ Tuition is **$15,750 over 3.5 years** ($4,500 a year). You can pay in two halves
       teachingLanguage: "Lao, with English from A1 to B2",
     },
     [
-      { title: "Year 1 — Diploma", kind: "CORE", order: 0, description: "Foundations: management, economics, accounting, marketing. English. 6-week internship." },
-      { title: "Year 2 — Associate degree", kind: "CORE", order: 1, description: "Finance, law & tax, operations, strategy, AI. English. 8-week venture residency." },
+      { title: "Year 1 — Diploma", kind: "CORE", order: 0, description: "Foundations: management, marketing, accounting, economics and a first grounding in AI. English from your level. 8-week internship." },
+      { title: "Year 2 — Associate degree", kind: "CORE", order: 1, description: "Innovation, finance, people management, digital marketing with AI, business data analysis. English to B1. 8-week internship." },
       { title: "Year 3 — Bachelor's top-up year", kind: "CORE", order: 2, description: "On the St Hugh's campus, with visiting professors from the National University of Laos. English continues." },
       { title: "24-week internship & report defence", kind: "CORE", order: 3, description: "Real work, real evidence, final defence — leading to your bachelor's degree." },
       { title: "Generative AI", kind: "SUBJECT", order: 4, description: "Two dedicated modules plus an assessed AI task in every business subject; practical work in the AI lab." },
-      { title: "Entrepreneurship", kind: "SUBJECT", order: 5, description: "Find real problems, test with real customers, decide on evidence; venture residency; business plan defended before a panel of experts." },
+      { title: "Entrepreneurship", kind: "SUBJECT", order: 5, description: "Find real problems, test with real customers, decide on evidence; business plan defended before a panel of experts." },
       { title: "English pathway (A0/A1 → B2)", kind: "ENGLISH", order: 6, description: "720 hours including 480 contact hours across three years: general English (~IELTS 3.5–4.0) → business & academic English (~4.0–4.5) → professional and academic English (~5.0–5.5). Targets indicative." },
     ],
   );
@@ -1428,8 +1429,8 @@ Tuition is **$15,750 over 3.5 years** ($4,500 a year). You can pay in two halves
       verificationStatus: "VERIFIED",
       sourceNote: deck("bba", "p1, p6, p8, p12"),
       steps: [
-        { label: "Year 1 — Diploma", location: "Vientiane, Lao PDR", institution: "St Hugh's College Vientiane", duration: "1 year", description: "Management, economics, accounting, marketing; English; 6-week internship", ...vte },
-        { label: "Year 2 — Associate degree", location: "Vientiane, Lao PDR", institution: "St Hugh's College Vientiane", duration: "1 year", description: "Finance, law & tax, operations, strategy, AI; English; 8-week venture residency", ...vte },
+        { label: "Year 1 — Diploma", location: "Vientiane, Lao PDR", institution: "St Hugh's College Vientiane", duration: "1 year", description: "Management, marketing, accounting, economics and a first grounding in AI; English; 8-week internship", ...vte },
+        { label: "Year 2 — Associate degree", location: "Vientiane, Lao PDR", institution: "St Hugh's College Vientiane", duration: "1 year", description: "Innovation, finance, people management, digital marketing with AI, business data analysis; English to B1; 8-week internship", ...vte },
         { label: "Year 3 — NUOL top-up", location: "Vientiane, Lao PDR", institution: "National University of Laos professors on the SHV campus", duration: "1 year", description: "Bachelor's top-up year with visiting university professors; English continues", ...vte },
         { label: "Internship", location: "Laos", duration: "24 weeks", description: "Internship and report defence — real work, real evidence, final defence → bachelor's degree", ...vte },
         { label: "Career or Master's", location: "Laos, ASEAN and abroad", description: "Start a business, lead a family business, join an organisation, or apply for a Master's with B2 English" },
